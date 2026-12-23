@@ -1,230 +1,443 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JMW BUSINESS EMPIRE</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f6f7;
-  color: #222;
-}
-
-header {
-  background: #172d35;
-  color: white;
-  text-align: center;
-  padding: 25px 12px;
-}
-
-header h1 { color: #e4c58a; }
-
-nav {
-  background: #263e46;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 12px;
-}
-
-.hero {
-  background: #172d35;
-  color: white;
-  text-align: center;
-  padding: 50px 15px;
-}
-
-.hero h2 {
-  color: #e4c58a;
-  font-size: 30px;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px 15px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 20px;
-}
-
-.card {
-  background: white;
-  padding: 18px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 2px 8px #ddd;
-}
-
-.pic {
-  font-size: 65px;
-  background: #eef0f0;
-  padding: 25px;
-  border-radius: 10px;
-}
-
-.price {
-  color: #16804c;
-  font-size: 21px;
-  font-weight: bold;
-}
-
-button {
-  background: #e4c58a;
-  color: #172d35;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-button:hover { background: #d4ae70; }
-
-.cart {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 30px;
-}
-
-footer {
-  background: #172d35;
-  color: white;
-  text-align: center;
-  padding: 30px;
-  margin-top: 30px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081a33">
+  <meta name="description" content="Shop electronics, fashion, beauty and home essentials at JMW BUSINESS EMPIRE. Convenient online shopping across Kenya with WhatsApp ordering.">
+  <title>JMW BUSINESS EMPIRE | Shop Smart. Live Better.</title>
+  <style>
+    :root {
+      --navy: #081a33;
+      --navy-2: #102747;
+      --navy-3: #18385e;
+      --gold: #d8b56d;
+      --gold-light: #f0dfb7;
+      --cream: #fbf9f4;
+      --ink: #172235;
+      --muted: #687487;
+      --line: #e8e3d8;
+      --white: #fff;
+      --shadow: 0 16px 42px rgba(8, 26, 51, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--cream); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topline { background: #061326; color: #e9dfc9; text-align: center; padding: 8px 16px; font-size: .78rem; letter-spacing: .08em; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(8,26,51,.97); color: var(--white); border-bottom: 1px solid rgba(216,181,109,.22); backdrop-filter: blur(12px); }
+    .nav-wrap { max-width: 1180px; margin: auto; padding: 13px 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark { width: 44px; height: 44px; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; border-radius: 12px 3px 12px 3px; font-family: Georgia,serif; font-weight: 800; font-size: 1.05rem; letter-spacing: -.08em; }
+    .brand-name { display: block; font-family: Georgia,serif; font-size: .98rem; letter-spacing: .08em; font-weight: 700; line-height: 1.2; }
+    .brand-tag { color: #c5cbd4; display: block; font-size: .65rem; letter-spacing: .14em; margin-top: 4px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .88rem; color: #e8edf4; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .cart-link { border: 1px solid rgba(216,181,109,.65); border-radius: 999px; padding: 9px 15px; color: var(--gold-light); font-size: .84rem; font-weight: 700; white-space: nowrap; }
+    .cart-count { display: inline-grid; place-items: center; background: var(--gold); color: var(--navy); border-radius: 50%; min-width: 20px; height: 20px; padding: 0 5px; margin-left: 5px; font-size: .72rem; }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.25); color: white; background: transparent; border-radius: 8px; padding: 8px 11px; }
+    .hero { background: radial-gradient(circle at 82% 28%, rgba(216,181,109,.18), transparent 27%), linear-gradient(120deg, #081a33 0%, #102747 62%, #17385a 100%); color: white; overflow: hidden; position: relative; }
+    .hero:after { content: "JMW"; position: absolute; right: -25px; bottom: -120px; color: rgba(255,255,255,.035); font: 800 clamp(13rem,30vw,26rem)/1 Georgia,serif; letter-spacing: -.12em; pointer-events: none; }
+    .hero-inner { max-width: 1180px; margin: auto; padding: 88px 22px 94px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); font-size: .75rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+    .hero h1 { max-width: 720px; margin: 17px 0 18px; font: 500 clamp(2.5rem,6vw,5rem)/1.08 Georgia,serif; letter-spacing: -.035em; }
+    .hero h1 em { color: var(--gold); font-weight: 500; }
+    .hero-copy { color: #d5deea; max-width: 570px; font-size: 1.05rem; margin: 0 0 30px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 5px; padding: 13px 21px; font-weight: 800; font-size: .86rem; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: #e7c987; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; background: transparent; }
+    .trust-strip { background: white; border-bottom: 1px solid var(--line); }
+    .trust-inner { max-width: 1180px; margin: auto; padding: 18px 22px; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .trust-item { display: flex; justify-content: center; align-items: center; gap: 10px; color: #46546a; font-size: .85rem; font-weight: 650; }
+    .trust-icon { color: #a98239; font-size: 1.2rem; }
+    .section { max-width: 1180px; margin: auto; padding: 76px 22px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-kicker { color: #9a783d; font-size: .72rem; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+    h2.section-title { color: var(--navy); font: 500 clamp(2rem,4vw,3rem)/1.15 Georgia,serif; margin: 7px 0 0; letter-spacing: -.025em; }
+    .section-subtitle { color: var(--muted); max-width: 550px; margin: 10px 0 0; }
+    .category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .category-card { min-height: 174px; border: 1px solid var(--line); border-radius: 9px; background: white; padding: 23px; display: flex; flex-direction: column; justify-content: space-between; transition: .2s; }
+    .category-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--shadow); }
+    .category-emoji { font-size: 2rem; }
+    .category-card h3 { color: var(--navy); margin: 12px 0 2px; font: 600 1.25rem Georgia,serif; }
+    .category-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .shop-section { background: #f3f0e9; }
+    .shop-section .section { padding-top: 72px; padding-bottom: 78px; }
+    .shop-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 25px 0 22px; }
+    .search-box { flex: 1 1 250px; position: relative; }
+    .search-box input { width: 100%; border: 1px solid #ddd6c9; background: white; border-radius: 6px; padding: 13px 15px 13px 42px; outline: none; color: var(--ink); }
+    .search-box input:focus { border-color: #b58b43; box-shadow: 0 0 0 3px rgba(216,181,109,.18); }
+    .search-symbol { position: absolute; left: 14px; top: 10px; color: #8a93a0; font-size: 1.1rem; }
+    .filter-select { border: 1px solid #ddd6c9; border-radius: 6px; background: white; color: var(--ink); padding: 13px 35px 13px 13px; }
+    .products-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    .product-card { background: white; border: 1px solid #ebe6dc; border-radius: 9px; overflow: hidden; transition: .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-visual { min-height: 174px; background: linear-gradient(135deg,#f8f5ee,#eee8db); display: grid; place-items: center; position: relative; }
+    .product-visual span { font-size: 4.2rem; filter: drop-shadow(0 8px 8px rgba(8,26,51,.12)); }
+    .product-category { position: absolute; top: 13px; left: 13px; background: rgba(8,26,51,.9); color: #f3dfb3; padding: 5px 9px; border-radius: 3px; text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; font-weight: 800; }
+    .product-info { padding: 17px; }
+    .product-info h3 { color: var(--navy); margin: 0 0 6px; font: 600 1.18rem Georgia,serif; }
+    .product-desc { min-height: 42px; margin: 0 0 13px; color: var(--muted); font-size: .82rem; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-price { color: #94702f; font-weight: 850; font-size: 1.08rem; }
+    .add-btn { background: var(--navy); color: white; padding: 10px 13px; border-radius: 5px; font-size: .75rem; font-weight: 800; border: 0; }
+    .add-btn:hover { background: var(--navy-3); }
+    .price-note { color: #777f8b; font-size: .75rem; margin: 17px 0 0; }
+    .empty-results { grid-column: 1/-1; padding: 35px; text-align: center; color: var(--muted); background: white; border-radius: 8px; }
+    .about-band { background: var(--navy); color: white; }
+    .about-inner { max-width: 1180px; padding: 66px 22px; margin: auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 55px; align-items: center; }
+    .about-inner h2 { color: white; font: 500 clamp(2rem,4vw,3rem)/1.15 Georgia,serif; margin: 8px 0 17px; }
+    .about-inner p { color: #cbd5e2; margin: 0 0 14px; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .about-point { padding: 17px; border: 1px solid rgba(216,181,109,.35); border-radius: 7px; color: #f1e7d2; font-size: .88rem; }
+    .about-point strong { display: block; color: var(--gold); font: 600 1.15rem Georgia,serif; margin-bottom: 4px; }
+    .cart-section { background: white; }
+    .cart-panel { border: 1px solid var(--line); border-radius: 9px; padding: 23px; background: #fff; }
+    .cart-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 15px; padding: 13px 0; border-bottom: 1px solid #eee9df; }
+    .cart-row:last-child { border-bottom: 0; }
+    .cart-product-name { color: var(--navy); font-weight: 750; }
+    .cart-product-price { color: #8e6c31; font-weight: 750; white-space: nowrap; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-controls button { width: 28px; height: 28px; border: 1px solid #ddd5c6; background: #faf8f3; border-radius: 4px; color: var(--navy); font-weight: 800; }
+    .remove-btn { border: 0; background: transparent; color: #9b5550; font-size: .75rem; margin-left: 5px; }
+    .cart-empty { color: var(--muted); padding: 15px 0; }
+    .cart-summary { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .cart-total { color: var(--navy); font: 600 1.55rem Georgia,serif; }
+    .cart-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn-dark { background: var(--navy); color: white; }
+    .btn-light { background: #f2eee5; color: var(--navy); }
+    .contact-section { background: #f3f0e9; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .contact-card { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 25px; }
+    .contact-card h3 { color: var(--navy); font: 600 1.3rem Georgia,serif; margin: 0 0 8px; }
+    .contact-card p { color: var(--muted); margin: 0 0 15px; }
+    .contact-number { color: var(--navy); font-size: 1.25rem; font-weight: 800; letter-spacing: .03em; }
+    footer { background: #061326; color: #d5deea; }
+    .footer-inner { max-width: 1180px; margin: auto; padding: 35px 22px 22px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .footer-brand { color: var(--gold); font: 600 1.2rem Georgia,serif; letter-spacing: .08em; }
+    .footer-small { color: #9ca9ba; font-size: .78rem; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: .82rem; }
+    .footer-links a:hover { color: var(--gold); }
+    .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,.1); padding: 14px; color: #8795a8; font-size: .74rem; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 40; background: var(--navy); color: white; padding: 12px 18px; border-left: 3px solid var(--gold); border-radius: 5px; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); transition: .25s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 850px) {
+      .nav-links { gap: 15px; }
+      .brand { min-width: 0; }
+      .category-grid { grid-template-columns: repeat(2,1fr); }
+      .products-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .about-inner { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 650px) {
+      .topline { font-size: .68rem; }
+      .nav-wrap { padding: 11px 16px; flex-wrap: wrap; }
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-name { font-size: .82rem; }
+      .brand-tag { font-size: .57rem; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 7px 0 3px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 3px; border-top: 1px solid rgba(255,255,255,.1); }
+      .nav-actions { margin-left: auto; }
+      .cart-link { padding: 8px 10px; font-size: .76rem; }
+      .hero-inner { padding: 65px 20px 70px; }
+      .hero-copy { font-size: .96rem; }
+      .trust-inner { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
+      .trust-item { justify-content: flex-start; }
+      .section { padding: 58px 18px; }
+      .section-head { display: block; }
+      .category-grid { gap: 10px; }
+      .category-card { min-height: 150px; padding: 16px; }
+      .category-card h3 { font-size: 1.08rem; }
+      .products-grid { gap: 12px; }
+      .product-visual { min-height: 130px; }
+      .product-visual span { font-size: 3.2rem; }
+      .product-info { padding: 13px; }
+      .product-info h3 { font-size: 1rem; }
+      .product-desc { font-size: .76rem; min-height: 48px; }
+      .product-bottom { align-items: flex-start; flex-direction: column; }
+      .add-btn { width: 100%; }
+      .cart-panel { padding: 15px; }
+      .cart-row { grid-template-columns: 1fr auto; gap: 8px; }
+      .qty-controls { grid-column: 1/-1; justify-content: flex-start; }
+      .cart-summary { align-items: flex-start; flex-direction: column; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 360px) {
+      .brand-name { font-size: .72rem; }
+      .brand-tag { letter-spacing: .08em; }
+      .category-grid { grid-template-columns: 1fr 1fr; }
+      .product-info { padding: 10px; }
+      .product-price { font-size: .95rem; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <h1>JMW BUSINESS EMPIRE</h1>
-  <p>Your One-Stop Online Shopping Destination</p>
-</header>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#shop">Shop</a>
-  <a href="#cart">Cart</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<section class="hero" id="home">
-  <h2>Welcome to JMW BUSINESS EMPIRE</h2>
-  <p>Everything you need, all in one place.</p>
-  <p>Convenient shopping across Kenya.</p>
-  <a href="#shop"><button>SHOP NOW</button></a>
-</section>
-
-<main class="container" id="shop">
-  <h2>Our Products</h2>
-  <p>Explore our sample collection.</p>
-  <div class="products" id="products"></div>
-
-  <section class="cart" id="cart">
-    <h2>Your Shopping Cart</h2>
-    <div id="cartItems">Your cart is empty.</div>
-    <h3 id="total">Total: KSh 0</h3>
-    <button onclick="orderWhatsApp()">ORDER ON WHATSAPP</button>
-  </section>
-</main>
-
-<footer id="contact">
-  <h2>JMW BUSINESS EMPIRE</h2>
-  <p>WhatsApp: 0717904469</p>
-  <p>Serving customers across Kenya.</p>
-  <p>© 2026 JMW BUSINESS EMPIRE</p>
-</footer>
-
-<script>
-const products = [
-  {name:"Wireless Headphones",price:1500,icon:"🎧"},
-  {name:"Fashion Handbag",price:2000,icon:"👜"},
-  {name:"Kitchen Blender",price:3500,icon:"🥤"},
-  {name:"Classic Wristwatch",price:1800,icon:"⌚"},
-  {name:"Casual Sneakers",price:2800,icon:"👟"},
-  {name:"Beauty Gift Set",price:1200,icon:"🎁"}
-];
-
-let cart = [];
-
-function displayProducts() {
-  document.getElementById("products").innerHTML =
-    products.map((p,i) => `
-      <div class="card">
-        <div class="pic">${p.icon}</div>
-        <h3>${p.name}</h3>
-        <p class="price">KSh ${p.price.toLocaleString()}</p>
-        <p>Sample product - confirm availability.</p>
-        <button onclick="addToCart(${i})">ADD TO CART</button>
+  <div class="topline">A PREMIUM MIX OF EVERYDAY ESSENTIALS · SHOP ACROSS KENYA</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="JMW Business Empire home">
+        <span class="brand-mark">JMW</span>
+        <span><span class="brand-name">JMW BUSINESS EMPIRE</span><span class="brand-tag">Shop smart. Live better.</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="#cart">My Cart <span class="cart-count" id="cartCount">0</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       </div>
-    `).join("");
-}
+    </div>
+  </header>
 
-function addToCart(i) {
-  cart.push(products[i]);
-  updateCart();
-}
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Welcome to JMW Business Empire</div>
+        <h1>Good finds.<br><em>Great everyday living.</em></h1>
+        <p class="hero-copy">Discover a considered mix of electronics, fashion, beauty and home essentials — all in one convenient place. Browse our collection and order directly with us on WhatsApp.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-gold" href="#shop">EXPLORE THE SHOP <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#categories">BROWSE CATEGORIES</a>
+        </div>
+      </div>
+    </section>
 
-function removeItem(i) {
-  cart.splice(i,1);
-  updateCart();
-}
+    <section class="trust-strip" aria-label="Shopping highlights">
+      <div class="trust-inner">
+        <div class="trust-item"><span class="trust-icon">✦</span> A little something for every day</div>
+        <div class="trust-item"><span class="trust-icon">▣</span> Easy WhatsApp ordering</div>
+        <div class="trust-item"><span class="trust-icon">⌖</span> Serving customers across Kenya</div>
+      </div>
+    </section>
 
-function updateCart() {
-  let total = 0;
+    <section class="section" id="categories">
+      <div class="section-head">
+        <div><div class="section-kicker">Explore the collection</div><h2 class="section-title">Shop by category</h2><p class="section-subtitle">From useful tech to personal style and home comforts, explore the collections at JMW.</p></div>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="#shop" data-category-link="Electronics"><div class="category-emoji">🎧</div><div><h3>Electronics</h3><p>Everyday tech and accessories</p></div></a>
+        <a class="category-card" href="#shop" data-category-link="Fashion"><div class="category-emoji">👜</div><div><h3>Fashion</h3><p>Style for every occasion</p></div></a>
+        <a class="category-card" href="#shop" data-category-link="Beauty"><div class="category-emoji">✨</div><div><h3>Beauty</h3><p>Little touches of self-care</p></div></a>
+        <a class="category-card" href="#shop" data-category-link="Home"><div class="category-emoji">🏡</div><div><h3>Home & Living</h3><p>Useful finds for your space</p></div></a>
+      </div>
+    </section>
 
-  document.getElementById("cartItems").innerHTML =
-    cart.length
-    ? cart.map((p,i) => {
-        total += p.price;
-        return `<p>${p.name} - KSh ${p.price.toLocaleString()}
-          <button onclick="removeItem(${i})">Remove</button></p>`;
-      }).join("")
-    : "Your cart is empty.";
+    <section class="shop-section" id="shop">
+      <div class="section">
+        <div class="section-head">
+          <div><div class="section-kicker">The JMW collection</div><h2 class="section-title">Featured products</h2><p class="section-subtitle">Find something you love, add it to your cart and send your order to us.</p></div>
+        </div>
+        <div class="shop-tools">
+          <label class="search-box"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+          <select class="filter-select" id="categoryFilter" aria-label="Filter by category">
+            <option value="All">All categories</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Home">Home & Living</option>
+          </select>
+        </div>
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+        <p class="price-note">Please note: Product examples and prices shown are illustrative placeholders. Confirm current availability and final pricing with JMW BUSINESS EMPIRE on WhatsApp before payment.</p>
+      </div>
+    </section>
 
-  document.getElementById("total").innerText =
-    "Total: KSh " + total.toLocaleString();
-}
+    <section class="about-band" id="about">
+      <div class="about-inner">
+        <div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div>
+        <div class="about-points">
+          <div class="about-point"><strong>One destination</strong>Multiple everyday shopping categories.</div>
+          <div class="about-point"><strong>Direct contact</strong>Speak with us before confirming an order.</div>
+          <div class="about-point"><strong>Clear details</strong>Confirm prices and stock before payment.</div>
+          <div class="about-point"><strong>Kenya-wide focus</strong>Ask us about available delivery options.</div>
+        </div>
+      </div>
+    </section>
 
-function orderWhatsApp() {
-  if (!cart.length) {
-    alert("Please add products to your cart first.");
-    return;
-  }
+    <section class="cart-section" id="cart">
+      <div class="section">
+        <div class="section-head"><div><div class="section-kicker">Ready when you are</div><h2 class="section-title">Your shopping cart</h2><p class="section-subtitle">Review your selections before sending your order to our WhatsApp team.</p></div></div>
+        <div class="cart-panel">
+          <div id="cartItems" class="cart-empty">Your cart is empty. Explore the shop to add your first item.</div>
+          <div class="cart-summary"><div><div class="section-kicker">Order estimate</div><div class="cart-total" id="cartTotal">KSh 0</div></div><div class="footer-small">Delivery charges, final prices and availability are confirmed separately.</div></div>
+          <div class="cart-actions"><button class="btn btn-dark" id="orderButton" type="button">ORDER ON WHATSAPP ↗</button><button class="btn btn-light" id="clearCartButton" type="button">CLEAR CART</button></div>
+        </div>
+      </div>
+    </section>
 
-  let total = cart.reduce((sum,p) => sum+p.price,0);
+    <section class="contact-section" id="contact">
+      <div class="section">
+        <div class="section-head"><div><div class="section-kicker">We're here to help</div><h2 class="section-title">Get in touch</h2><p class="section-subtitle">Questions about a product, availability or delivery? Contact us directly.</p></div></div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>WhatsApp us</h3><p>For product enquiries and orders, start a conversation with our team.</p><div class="contact-number">0717 904 469</div><br><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">START A WHATSAPP CHAT ↗</a></div>
+          <div class="contact-card"><h3>Shopping with JMW</h3><p>We serve customers across Kenya. Please contact us to confirm current stock, product specifications, final prices, delivery coverage and payment details before placing an order.</p><a href="#shop" class="btn btn-dark">CONTINUE SHOPPING</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  let message =
-    "Hello JMW BUSINESS EMPIRE! I would like to order:\n\n" +
-    cart.map(p => p.name+" - KSh "+p.price).join("\n") +
-    "\n\nTotal: KSh "+total +
-    "\nPlease confirm availability and delivery.";
+  <footer>
+    <div class="footer-inner">
+      <div><div class="footer-brand">JMW BUSINESS EMPIRE</div><div class="footer-small">Shop smart. Live better.</div></div>
+      <div class="footer-links"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> JMW BUSINESS EMPIRE. All rights reserved.</div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  window.open(
-    "https://wa.me/254717904469?text="+encodeURIComponent(message),
-    "_blank"
-  );
-}
+  <script>
+    const WHATSAPP_NUMBER = "254717904469";
+    // Replace these illustrative listings and prices with confirmed live stock before promoting them.
+    const products = [
+      { id: 1, name: "Wireless Headphones", category: "Electronics", price: 1500, icon: "🎧", description: "A handy everyday audio accessory." },
+      { id: 2, name: "Smart Watch", category: "Electronics", price: 3200, icon: "⌚", description: "A smart accessory for daily routines." },
+      { id: 3, name: "Fashion Handbag", category: "Fashion", price: 2000, icon: "👜", description: "A versatile style companion." },
+      { id: 4, name: "Casual Sneakers", category: "Fashion", price: 2800, icon: "👟", description: "An easy-going everyday footwear pick." },
+      { id: 5, name: "Beauty Gift Set", category: "Beauty", price: 1200, icon: "🎁", description: "A thoughtful self-care gift idea." },
+      { id: 6, name: "Skincare Essentials", category: "Beauty", price: 1800, icon: "🧴", description: "Everyday personal-care essentials." },
+      { id: 7, name: "Kitchen Blender", category: "Home", price: 3500, icon: "🥤", description: "A useful addition to your kitchen." },
+      { id: 8, name: "Home Storage Set", category: "Home", price: 1600, icon: "🧺", description: "Simple storage for an organised home." },
+      { id: 9, name: "Portable Speaker", category: "Electronics", price: 2400, icon: "🔊", description: "Take your favourite sound along." }
+    ];
 
-displayProducts();
-</script>
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("jmw-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
 
+    const money = value => "KSh " + Number(value).toLocaleString("en-KE");
+    const productsGrid = document.getElementById("productsGrid");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const category = document.getElementById("categoryFilter").value;
+      const filtered = products.filter(product => {
+        const matchesQuery = (product.name + " " + product.category + " " + product.description).toLowerCase().includes(query);
+        return matchesQuery && (category === "All" || product.category === category);
+      });
+      if (!filtered.length) {
+        productsGrid.innerHTML = '<div class="empty-results">No products match that search. Try another name or category.</div>';
+        return;
+      }
+      productsGrid.innerHTML = filtered.map(product =>
+        '<article class="product-card">' +
+          '<div class="product-visual"><span aria-hidden="true">' + product.icon + '</span><span class="product-category">' + product.category + '</span></div>' +
+          '<div class="product-info"><h3>' + product.name + '</h3><p class="product-desc">' + product.description + '</p>' +
+          '<div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-btn" type="button" data-add="' + product.id + '">ADD TO CART +</button></div></div>' +
+        '</article>'
+      ).join("");
+    }
+
+    function saveCart() {
+      try { localStorage.setItem("jmw-cart", JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.quantity += 1;
+      else cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+      saveCart();
+      renderCart();
+      showToast(product.name + " added to your cart");
+    }
+
+    function changeQuantity(id, amount) {
+      const item = cart.find(entry => entry.id === id);
+      if (!item) return;
+      item.quantity += amount;
+      cart = cart.filter(entry => entry.quantity > 0);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast("Your cart has been cleared");
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartCount.textContent = count;
+      cartTotal.textContent = money(total);
+      if (!cart.length) {
+        cartItems.className = "cart-empty";
+        cartItems.textContent = "Your cart is empty. Explore the shop to add your first item.";
+        return;
+      }
+      cartItems.className = "";
+      cartItems.innerHTML = cart.map(item =>
+        '<div class="cart-row"><div><div class="cart-product-name">' + item.name + '</div><div class="footer-small">' + money(item.price) + ' each</div></div>' +
+        '<div class="cart-product-price">' + money(item.price * item.quantity) + '</div>' +
+        '<div class="qty-controls"><button type="button" aria-label="Decrease quantity" data-change="' + item.id + '" data-amount="-1">−</button><strong>' + item.quantity + '</strong><button type="button" aria-label="Increase quantity" data-change="' + item.id + '" data-amount="1">+</button><button type="button" class="remove-btn" data-remove="' + item.id + '">Remove</button></div></div>'
+      ).join("");
+    }
+
+    function orderWhatsApp() {
+      if (!cart.length) {
+        showToast("Add a product to your cart first");
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const lines = cart.map(item => item.name + " x " + item.quantity + " — " + money(item.price * item.quantity));
+      const message = "Hello JMW BUSINESS EMPIRE! I would like to enquire about this order:\n\n" +
+        lines.join("\n") + "\n\nEstimated total: " + money(total) +
+        "\n\nPlease confirm current availability, final prices and delivery options. Thank you.";
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    }
+
+    productsGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (button) addToCart(Number(button.dataset.add));
+    });
+    cartItems.addEventListener("click", event => {
+      const change = event.target.closest("[data-change]");
+      const remove = event.target.closest("[data-remove]");
+      if (change) changeQuantity(Number(change.dataset.change), Number(change.dataset.amount));
+      if (remove) changeQuantity(Number(remove.dataset.remove), -999);
+    });
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+    document.querySelectorAll("[data-category-link]").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("categoryFilter").value = link.dataset.categoryLink;
+      renderProducts();
+    }));
+    document.getElementById("orderButton").addEventListener("click", orderWhatsApp);
+    document.getElementById("clearCartButton").addEventListener("click", clearCart);
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      const nav = document.getElementById("navLinks");
+      const open = nav.classList.toggle("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("navLinks").classList.remove("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    renderCart();
+  </script>
 </body>
 </html>
