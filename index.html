@@ -81,8 +81,9 @@
     .products-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
     .product-card { background: white; border: 1px solid #ebe6dc; border-radius: 9px; overflow: hidden; transition: .2s; }
     .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .product-visual { min-height: 174px; background: linear-gradient(135deg,#f8f5ee,#eee8db); display: grid; place-items: center; position: relative; }
-    .product-visual span { font-size: 4.2rem; filter: drop-shadow(0 8px 8px rgba(8,26,51,.12)); }
+    .product-visual { height: 190px; min-height: 190px; background: linear-gradient(135deg,#f8f5ee,#eee8db); position: relative; overflow: hidden; }
+    .product-photo { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .product-card:hover .product-photo { transform: scale(1.045); }
     .product-category { position: absolute; top: 13px; left: 13px; background: rgba(8,26,51,.9); color: #f3dfb3; padding: 5px 9px; border-radius: 3px; text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; font-weight: 800; }
     .product-info { padding: 17px; }
     .product-info h3 { color: var(--navy); margin: 0 0 6px; font: 600 1.18rem Georgia,serif; }
@@ -296,15 +297,15 @@
     const WHATSAPP_NUMBER = "254717904469";
     // Replace these illustrative listings and prices with confirmed live stock before promoting them.
     const products = [
-      { id: 1, name: "Wireless Headphones", category: "Electronics", price: 1500, icon: "🎧", description: "A handy everyday audio accessory." },
-      { id: 2, name: "Smart Watch", category: "Electronics", price: 3200, icon: "⌚", description: "A smart accessory for daily routines." },
-      { id: 3, name: "Fashion Handbag", category: "Fashion", price: 2000, icon: "👜", description: "A versatile style companion." },
-      { id: 4, name: "Casual Sneakers", category: "Fashion", price: 2800, icon: "👟", description: "An easy-going everyday footwear pick." },
-      { id: 5, name: "Beauty Gift Set", category: "Beauty", price: 1200, icon: "🎁", description: "A thoughtful self-care gift idea." },
-      { id: 6, name: "Skincare Essentials", category: "Beauty", price: 1800, icon: "🧴", description: "Everyday personal-care essentials." },
-      { id: 7, name: "Kitchen Blender", category: "Home", price: 3500, icon: "🥤", description: "A useful addition to your kitchen." },
-      { id: 8, name: "Home Storage Set", category: "Home", price: 1600, icon: "🧺", description: "Simple storage for an organised home." },
-      { id: 9, name: "Portable Speaker", category: "Electronics", price: 2400, icon: "🔊", description: "Take your favourite sound along." }
+      { id: 1, name: "Wireless Headphones", category: "Electronics", price: 1500, icon: "🎧", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", description: "A handy everyday audio accessory." },
+      { id: 2, name: "Smart Watch", category: "Electronics", price: 3200, icon: "⌚", image: "https://images.unsplash.com/photo-1624096104992-9b4fa3a279dd?auto=format&fit=crop&w=900&q=85", description: "A smart accessory for daily routines." },
+      { id: 3, name: "Fashion Handbag", category: "Fashion", price: 2000, icon: "👜", image: "https://images.unsplash.com/photo-1691480150204-66dd1eb77391?auto=format&fit=crop&w=900&q=85", description: "A versatile style companion." },
+      { id: 4, name: "Casual Sneakers", category: "Fashion", price: 2800, icon: "👟", image: "https://images.unsplash.com/photo-1728724794795-681832a6afd0?auto=format&fit=crop&w=900&q=85", description: "An easy-going everyday footwear pick." },
+      { id: 5, name: "Beauty Gift Set", category: "Beauty", price: 1200, icon: "🎁", image: "https://dropzo.co/assets/products-showcase-CIOE91Sz.jpg", description: "A thoughtful self-care gift idea." },
+      { id: 6, name: "Skincare Essentials", category: "Beauty", price: 1800, icon: "🧴", image: "https://images.unsplash.com/photo-1741896136331-10375875eff4?auto=format&fit=crop&w=900&q=85", description: "Everyday personal-care essentials." },
+      { id: 7, name: "Kitchen Blender", category: "Home", price: 3500, icon: "🥤", image: "https://jo-cell.com/cdn/shop/files/3619_B1800_Anwendung_Sorbet_V2_1400px.jpg.thumb_1024x.jpg?v=1718011793", description: "A useful addition to your kitchen." },
+      { id: 8, name: "Home Storage Set", category: "Home", price: 1600, icon: "🧺", image: "https://media.homecentre.com/i/homecentre/165228299-165228299-HC19122022_01-2100.jpg", description: "Simple storage for an organised home." },
+      { id: 9, name: "Portable Speaker", category: "Electronics", price: 2400, icon: "🔊", image: "https://images.unsplash.com/photo-1665672630460-fe10b74f4989?auto=format&fit=crop&w=900&q=85", description: "Take your favourite sound along." }
     ];
 
     let cart = [];
@@ -338,7 +339,7 @@
       }
       productsGrid.innerHTML = filtered.map(product =>
         '<article class="product-card">' +
-          '<div class="product-visual"><span aria-hidden="true">' + product.icon + '</span><span class="product-category">' + product.category + '</span></div>' +
+          '<div class="product-visual"><img class="product-photo" src="' + product.image + '" alt="' + product.name + '" loading="lazy" onerror="this.style.display=\'none\'"><span class="product-category">' + product.category + '</span></div>' +
           '<div class="product-info"><h3>' + product.name + '</h3><p class="product-desc">' + product.description + '</p>' +
           '<div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-btn" type="button" data-add="' + product.id + '">ADD TO CART +</button></div></div>' +
         '</article>'
