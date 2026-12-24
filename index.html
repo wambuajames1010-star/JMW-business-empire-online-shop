@@ -131,6 +131,12 @@
     .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,.1); padding: 14px; color: #8795a8; font-size: .74rem; }
     .toast { position: fixed; right: 20px; bottom: 20px; z-index: 40; background: var(--navy); color: white; padding: 12px 18px; border-left: 3px solid var(--gold); border-radius: 5px; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); transition: .25s; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
+    .account-panel { max-width: 650px; margin: 26px auto 0; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+    .account-panel label { display: block; color: var(--navy); font-weight: 700; font-size: .86rem; margin: 12px 0 5px; }
+    .account-panel input { width: 100%; padding: 12px; border: 1px solid #ddd6c9; border-radius: 5px; }
+    .account-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .account-message { min-height: 24px; margin: 12px 0 0; color: var(--muted); font-size: .88rem; }
+
     @media (max-width: 850px) {
       .nav-links { gap: 15px; }
       .brand { min-width: 0; }
@@ -192,7 +198,7 @@
         <span><span class="brand-name">JMW BUSINESS EMPIRE</span><span class="brand-tag">Shop smart. Live better.</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#account">My Account</a>
       </nav>
       <div class="nav-actions">
         <a class="cart-link" href="#cart">My Cart <span class="cart-count" id="cartCount">0</span></a>
@@ -211,6 +217,29 @@
           <a class="btn btn-gold" href="#shop">EXPLORE THE SHOP <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#categories">BROWSE CATEGORIES</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="account">
+      <div class="section-head"><div><div class="section-kicker">Your JMW profile</div><h2 class="section-title">Customer account</h2><p class="section-subtitle">Create an account or sign in using your email address and password.</p></div></div>
+      <div class="account-panel">
+        <div id="accountSignedOut">
+          <label for="accountName">Full name (needed when creating an account)</label>
+          <input id="accountName" type="text" autocomplete="name" placeholder="Your full name">
+          <label for="accountEmail">Email address</label>
+          <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          <label for="accountPassword">Password</label>
+          <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
+          <div class="account-actions">
+            <button class="btn btn-dark" id="createAccountButton" type="button">CREATE ACCOUNT</button>
+            <button class="btn btn-light" id="signInButton" type="button">SIGN IN</button>
+          </div>
+        </div>
+        <div id="accountSignedIn" hidden>
+          <p id="accountWelcome"></p>
+          <button class="btn btn-dark" id="signOutButton" type="button">SIGN OUT</button>
+        </div>
+        <p class="account-message" id="accountMessage" role="status" aria-live="polite">Connecting to secure account service…</p>
       </div>
     </section>
 
@@ -483,6 +512,97 @@
 
     renderProducts();
     renderCart();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // Firebase app: JMW Business Empire Website (first registered web-app configuration).
+    const firebaseConfig = {
+      apiKey: "AIzaSyDeAyiQdiSkdq7xP8KJR0uP07I-OitEeeE",
+      authDomain: "jmw-business-empire.firebaseapp.com",
+      projectId: "jmw-business-empire",
+      storageBucket: "jmw-business-empire.firebasestorage.app",
+      messagingSenderId: "942840594734",
+      appId: "1:942840594734:web:eaeff8249d12235f03babf"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const nameInput = document.getElementById("accountName");
+    const emailInput = document.getElementById("accountEmail");
+    const passwordInput = document.getElementById("accountPassword");
+    const message = document.getElementById("accountMessage");
+    const signedOutPanel = document.getElementById("accountSignedOut");
+    const signedInPanel = document.getElementById("accountSignedIn");
+    const welcome = document.getElementById("accountWelcome");
+
+    function showMessage(text, isError = false) {
+      message.textContent = text;
+      message.style.color = isError ? "#a33d35" : "#687487";
+    }
+
+    function readableError(error) {
+      const messages = {
+        "auth/email-already-in-use": "This email already has an account. Please sign in.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+        "auth/invalid-credential": "Email or password is incorrect. Please try again.",
+        "auth/network-request-failed": "Network problem. Check your internet connection and try again.",
+        "auth/too-many-requests": "Too many attempts. Please wait a little and try again."
+      };
+      return messages[error.code] || "We could not complete that request. Please check your details and try again.";
+    }
+
+    document.getElementById("createAccountButton").addEventListener("click", async () => {
+      const fullName = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!fullName || !email || !password) return showMessage("Enter your full name, email and password to create an account.", true);
+      if (password.length < 6) return showMessage("Password must contain at least 6 characters.", true);
+      showMessage("Creating your account…");
+      try {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName: fullName });
+        showMessage("Your account has been created successfully.");
+      } catch (error) {
+        showMessage(readableError(error), true);
+      }
+    });
+
+    document.getElementById("signInButton").addEventListener("click", async () => {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!email || !password) return showMessage("Enter your email address and password to sign in.", true);
+      showMessage("Signing in…");
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        passwordInput.value = "";
+        showMessage("You are signed in.");
+      } catch (error) {
+        showMessage(readableError(error), true);
+      }
+    });
+
+    document.getElementById("signOutButton").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        showMessage("You have signed out.");
+      } catch (error) {
+        showMessage("Sign out failed. Please try again.", true);
+      }
+    });
+
+    onAuthStateChanged(auth, user => {
+      signedOutPanel.hidden = !!user;
+      signedInPanel.hidden = !user;
+      if (user) {
+        welcome.textContent = "Signed in as " + (user.displayName || user.email) + " (" + user.email + ").";
+        passwordInput.value = "";
+      }
+    });
+    showMessage("You can now create an account or sign in.");
   </script>
 </body>
 </html>
