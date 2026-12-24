@@ -291,12 +291,30 @@
       <div><div class="footer-brand">JMW BUSINESS EMPIRE</div><div class="footer-small">Shop smart. Live better.</div></div>
       <div class="footer-links"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     </div>
+    <div style="max-width:1180px;margin:0 auto;padding:8px 22px 24px;color:#d5deea">
+      <div style="border:1px solid rgba(216,181,109,.4);border-radius:10px;padding:18px">
+        <div style="color:#d8b56d;font-weight:800;letter-spacing:.06em">JMW REFERRAL PARTNER PROGRAMME</div>
+        <p style="margin:7px 0 12px;font-size:.9rem">Refer a customer and earn 2% commission when their order is paid for and successfully delivered. Unpaid, cancelled or refunded orders do not qualify.</p>
+        <a href="https://wa.me/254717904469?text=Hello%20JMW%20BUSINESS%20EMPIRE%2C%20I%20would%20like%20to%20join%20the%20referral%20partner%20programme." target="_blank" rel="noopener" style="display:inline-block;background:#d8b56d;color:#081a33;padding:9px 14px;border-radius:5px;font-weight:800;font-size:.82rem">JOIN AS A REFERRAL PARTNER</a>
+      </div>
+    </div>
     <div class="copyright">© <span id="year"></span> JMW BUSINESS EMPIRE. All rights reserved.</div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const WHATSAPP_NUMBER = "254717904469";
+    // Referral codes are remembered on this browser and included with WhatsApp enquiries.
+    let jmwReferralCode = "";
+    try {
+      const incomingReferral = new URLSearchParams(window.location.search).get("ref");
+      if (incomingReferral && /^[A-Z0-9_-]{3,20}$/i.test(incomingReferral)) {
+        localStorage.setItem("jmw_referral_code", incomingReferral.toUpperCase());
+      }
+      jmwReferralCode = localStorage.getItem("jmw_referral_code") || "";
+    } catch (error) {
+      jmwReferralCode = "";
+    }
     // Replace these illustrative listings and prices with confirmed live stock before promoting them.
     const products = [
       { id: 1, name: "Wireless Headphones", category: "Electronics", price: 1500, icon: "🎧", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", description: "A handy everyday audio accessory." },
@@ -429,6 +447,7 @@
       const lines = cart.map(item => item.name + " x " + item.quantity + " — " + money(item.price * item.quantity));
       const message = "Hello JMW BUSINESS EMPIRE! I would like to enquire about this order:\n\n" +
         lines.join("\n") + "\n\nEstimated total: " + money(total) +
+        (jmwReferralCode ? "\n\nReferral partner code: " + jmwReferralCode : "") +
         "\n\nPlease confirm current availability, final prices and delivery options. Thank you.";
       window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
     }
