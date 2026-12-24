@@ -64,7 +64,7 @@
     .section-kicker { color: #9a783d; font-size: .72rem; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
     h2.section-title { color: var(--navy); font: 500 clamp(2rem,4vw,3rem)/1.15 Georgia,serif; margin: 7px 0 0; letter-spacing: -.025em; }
     .section-subtitle { color: var(--muted); max-width: 550px; margin: 10px 0 0; }
-    .category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .category-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
     .category-card { min-height: 174px; border: 1px solid var(--line); border-radius: 9px; background: white; padding: 23px; display: flex; flex-direction: column; justify-content: space-between; transition: .2s; }
     .category-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--shadow); }
     .category-emoji { font-size: 2rem; }
@@ -206,7 +206,7 @@
       <div class="hero-inner">
         <div class="eyebrow">Welcome to JMW Business Empire</div>
         <h1>Good finds.<br><em>Great everyday living.</em></h1>
-        <p class="hero-copy">Discover a considered mix of electronics, fashion, beauty and home essentials — all in one convenient place. Browse our collection and order directly with us on WhatsApp.</p>
+        <p class="hero-copy">Discover a considered mix of electronics, fashion, beauty, kitchenware and home essentials — all in one convenient place. Browse our collection and order directly with us on WhatsApp.</p>
         <div class="hero-buttons">
           <a class="btn btn-gold" href="#shop">EXPLORE THE SHOP <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="#categories">BROWSE CATEGORIES</a>
@@ -231,6 +231,7 @@
         <a class="category-card" href="#shop" data-category-link="Fashion"><div class="category-emoji">👜</div><div><h3>Fashion</h3><p>Style for every occasion</p></div></a>
         <a class="category-card" href="#shop" data-category-link="Beauty"><div class="category-emoji">✨</div><div><h3>Beauty</h3><p>Little touches of self-care</p></div></a>
         <a class="category-card" href="#shop" data-category-link="Home"><div class="category-emoji">🏡</div><div><h3>Home & Living</h3><p>Useful finds for your space</p></div></a>
+        <a class="category-card" href="#shop" data-category-link="Kitchen Ware"><div class="category-emoji">🍳</div><div><h3>Kitchen Ware</h3><p>Cookware and kitchen essentials</p></div></a>
       </div>
     </section>
 
@@ -242,17 +243,17 @@
         <div class="shop-tools">
           <label class="search-box"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
           <select class="filter-select" id="categoryFilter" aria-label="Filter by category">
-            <option value="All">All categories</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Home">Home & Living</option>
+            <option value="All">All categories</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Home">Home & Living</option><option value="Kitchen Ware">Kitchen Ware</option>
           </select>
         </div>
         <div class="products-grid" id="productsGrid" aria-live="polite"></div>
-        <p class="price-note">Please note: Product examples and prices shown are illustrative placeholders. Confirm current availability and final pricing with JMW BUSINESS EMPIRE on WhatsApp before payment.</p>
+        <p class="price-note">Please note: Kitchenware listings and prices are examples. Confirm exact product designs, current availability and final pricing with JMW BUSINESS EMPIRE on WhatsApp before payment.</p>
       </div>
     </section>
 
     <section class="about-band" id="about">
       <div class="about-inner">
-        <div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div>
+        <div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials, kitchenware or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div>
         <div class="about-points">
           <div class="about-point"><strong>One destination</strong>Multiple everyday shopping categories.</div>
           <div class="about-point"><strong>Direct contact</strong>Speak with us before confirming an order.</div>
@@ -305,7 +306,14 @@
       { id: 6, name: "Skincare Essentials", category: "Beauty", price: 1800, icon: "🧴", image: "https://images.unsplash.com/photo-1741896136331-10375875eff4?auto=format&fit=crop&w=900&q=85", description: "Everyday personal-care essentials." },
       { id: 7, name: "Kitchen Blender", category: "Home", price: 3500, icon: "🥤", image: "https://jo-cell.com/cdn/shop/files/3619_B1800_Anwendung_Sorbet_V2_1400px.jpg.thumb_1024x.jpg?v=1718011793", description: "A useful addition to your kitchen." },
       { id: 8, name: "Home Storage Set", category: "Home", price: 1600, icon: "🧺", image: "https://media.homecentre.com/i/homecentre/165228299-165228299-HC19122022_01-2100.jpg", description: "Simple storage for an organised home." },
-      { id: 9, name: "Portable Speaker", category: "Electronics", price: 2400, icon: "🔊", image: "https://images.unsplash.com/photo-1665672630460-fe10b74f4989?auto=format&fit=crop&w=900&q=85", description: "Take your favourite sound along." }
+      { id: 9, name: "Portable Speaker", category: "Electronics", price: 2400, icon: "🔊", image: "https://images.unsplash.com/photo-1665672630460-fe10b74f4989?auto=format&fit=crop&w=900&q=85", description: "Take your favourite sound along." },
+      { id: 10, name: "Vitron V643 3.1 Channel Woofer", category: "Electronics", price: 5500, icon: "🔊", image: "https://skywave.co.ke/wp-content/uploads/2024/03/V643.jpg", description: "Bluetooth home theatre system with USB, SD card, AUX, FM radio and remote control." },
+      { id: 11, name: "Cooking Pots Set", category: "Kitchen Ware", price: 3500, icon: "🍲", image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85", description: "A practical cookware set for everyday meal preparation." },
+      { id: 12, name: "Non-Stick Frying Pan", category: "Kitchen Ware", price: 1500, icon: "🍳", image: "https://images.unsplash.com/photo-1584990347449-a2d3b7c3d9b3?auto=format&fit=crop&w=900&q=85", description: "A convenient pan for everyday frying and cooking." },
+      { id: 13, name: "Kitchen Knife Set", category: "Kitchen Ware", price: 1800, icon: "🔪", image: "https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=900&q=85", description: "A useful selection of kitchen knives for food preparation." },
+      { id: 14, name: "Kitchen Utensils Set", category: "Kitchen Ware", price: 1200, icon: "🥄", image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85", description: "Everyday cooking utensils for a well-equipped kitchen." },
+      { id: 15, name: "Electric Kettle", category: "Kitchen Ware", price: 2000, icon: "🫖", image: "https://images.unsplash.com/photo-1594213114663-d94db9b171e4?auto=format&fit=crop&w=900&q=85", description: "A handy electric kettle for quickly boiling water." },
+      { id: 16, name: "Dinner Set", category: "Kitchen Ware", price: 3000, icon: "🍽️", image: "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=900&q=85", description: "A coordinated dinnerware set for everyday meals and guests." }
     ];
 
     let cart = [];
