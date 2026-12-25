@@ -199,6 +199,80 @@
       .product-info { padding: 3px; }
       .product-price { font-size: .52rem; }
     }
+
+    /* JMW marketplace-style refresh: familiar shopping layout, with JMW navy and gold branding */
+    body { background: #f5f5f5; color: #252a34; }
+    .topline { background: #d8b56d; color: #081a33; padding: 6px 14px; font-size: .72rem; font-weight: 800; letter-spacing: .07em; }
+    .site-header { background: #081a33; }
+    .nav-wrap { max-width: 1320px; padding: 12px 22px; gap: 18px; }
+    .brand { min-width: 205px; }
+    .nav-links { gap: 20px; }
+    .cart-link { border-radius: 5px; background: #d8b56d; color: #081a33; border-color: #d8b56d; }
+    .hero { background: linear-gradient(105deg, #081a33 0%, #102747 68%, #1c3d61 100%); }
+    .hero-inner { max-width: 1320px; padding: 42px 22px 46px; }
+    .hero h1 { max-width: 680px; font-size: clamp(2.1rem, 4.2vw, 3.7rem); margin: 10px 0 12px; }
+    .hero-copy { max-width: 690px; font-size: .96rem; margin-bottom: 18px; }
+    .hero-buttons .btn { padding: 11px 18px; }
+    .shop-section { background: #f5f5f5; }
+    .shop-section .section { max-width: 1320px; padding: 34px 22px 48px; }
+    .section-head { margin-bottom: 18px; }
+    h2.section-title { font: 700 clamp(1.45rem, 2.5vw, 2rem)/1.2 Arial,sans-serif; letter-spacing: -.02em; }
+    .section-kicker { letter-spacing: .12em; }
+    .section-subtitle { margin-top: 5px; font-size: .9rem; }
+    .shop-tools { margin: 16px 0 22px; gap: 10px; }
+    .search-box input { border: 1px solid #cfd3d9; border-radius: 4px; padding: 13px 14px 13px 42px; }
+    .filter-select { border: 1px solid #cfd3d9; border-radius: 4px; padding: 13px 34px 13px 12px; }
+    .products-grid { gap: 26px; }
+    .category-product-heading { font: 700 1.2rem Arial,sans-serif; margin-bottom: 12px; }
+    .category-product-row { gap: 12px; padding: 2px 2px 13px; }
+    .category-product-row .product-card { flex-basis: 218px; width: 218px; }
+    .product-card { border: 1px solid #e1e3e6; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+    .product-card:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(0,0,0,.1); }
+    .product-visual { height: 190px; min-height: 190px; background: #fff; }
+    .product-photo { padding: 10px; }
+    .product-info { padding: 12px; }
+    .product-category { margin-bottom: 6px; padding: 3px 6px; font-size: .55rem; }
+    .product-info h3 { font: 600 .92rem/1.3 Arial,sans-serif; min-height: 2.4em; margin-bottom: 5px; }
+    .product-desc { min-height: 2.5em; font-size: .76rem; line-height: 1.3; margin-bottom: 8px; }
+    .product-price { color: #8a672b; font-size: 1.05rem; }
+    .add-btn { border-radius: 4px; background: #081a33; padding: 9px 11px; }
+    .price-note { background: #fff; border: 1px solid #e5e5e5; padding: 10px 12px; border-radius: 4px; }
+    #account.section { max-width: 1320px; padding-top: 42px; padding-bottom: 48px; }
+    .account-panel { border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .about-band { background: #081a33; }
+    @media (max-width: 850px) {
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-links { gap: 12px; }
+    }
+    @media (max-width: 650px) {
+      .topline { font-size: .62rem; padding: 6px 8px; }
+      .nav-wrap { padding: 9px 12px; gap: 8px; }
+      .brand { min-width: 0; gap: 8px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: .75rem; }
+      .brand-tag { font-size: .52rem; }
+      .cart-link { padding: 7px 8px; font-size: .7rem; }
+      .hero-inner { padding: 30px 16px 32px; }
+      .hero h1 { font-size: 2rem; margin: 8px 0 10px; }
+      .hero-copy { font-size: .85rem; line-height: 1.45; margin-bottom: 14px; }
+      .section { padding-left: 14px; padding-right: 14px; }
+      .shop-section .section { padding: 25px 12px 34px; }
+      .shop-tools { margin: 13px 0 18px; }
+      .search-box { flex-basis: 100%; }
+      .filter-select { width: 100%; }
+      .category-product-heading { font-size: 1.05rem; }
+      .category-product-row { gap: 9px; margin-right: -12px; padding-right: 12px; }
+      .category-product-row .product-card { flex: 0 0 46vw; width: 46vw; max-width: 195px; }
+      .product-visual { height: 145px; min-height: 145px; }
+      .product-info { padding: 8px; }
+      .product-info h3 { font-size: .78rem; min-height: 2.4em; }
+      .product-desc { font-size: .65rem; min-height: 2.4em; }
+      .product-price { font-size: .88rem; }
+      .add-btn { padding: 8px 6px; font-size: .62rem; }
+      #account.section { padding: 30px 14px 38px; }
+      .account-panel { padding: 16px; }
+      .about-inner { padding: 42px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -231,6 +305,22 @@
       </div>
     </section>
 
+    <section class="shop-section" id="shop">
+      <div class="section">
+        <div class="section-head">
+          <div><div class="section-kicker">The JMW collection</div><h2 class="section-title">Featured products</h2><p class="section-subtitle">Find something you love, add it to your cart and send your order to us.</p></div>
+        </div>
+        <div class="shop-tools">
+          <label class="search-box"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+          <select class="filter-select" id="categoryFilter" aria-label="Filter by category">
+            <option value="All">All categories</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Home">Home & Living</option><option value="Kitchen Ware">Kitchen Ware</option><option value="Furniture">Furniture</option>
+          </select>
+        </div>
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+        <p class="price-note">Please note: Kitchenware and furniture listings and prices are examples. Confirm exact product designs, current availability and final pricing with JMW BUSINESS EMPIRE on WhatsApp before payment.</p>
+      </div>
+    </section>
+
     <section class="section" id="account">
       <div class="section-head"><div><div class="section-kicker">Your JMW profile</div><h2 class="section-title">Customer account</h2><p class="section-subtitle">Create an account or sign in using your email address and password.</p></div></div>
       <div class="account-panel">
@@ -251,22 +341,6 @@
           <button class="btn btn-dark" id="signOutButton" type="button">SIGN OUT</button>
         </div>
         <p class="account-message" id="accountMessage" role="status" aria-live="polite">Connecting to secure account service…</p>
-      </div>
-    </section>
-
-    <section class="shop-section" id="shop">
-      <div class="section">
-        <div class="section-head">
-          <div><div class="section-kicker">The JMW collection</div><h2 class="section-title">Featured products</h2><p class="section-subtitle">Find something you love, add it to your cart and send your order to us.</p></div>
-        </div>
-        <div class="shop-tools">
-          <label class="search-box"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
-          <select class="filter-select" id="categoryFilter" aria-label="Filter by category">
-            <option value="All">All categories</option><option value="Electronics">Electronics</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Home">Home & Living</option><option value="Kitchen Ware">Kitchen Ware</option><option value="Furniture">Furniture</option>
-          </select>
-        </div>
-        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
-        <p class="price-note">Please note: Kitchenware and furniture listings and prices are examples. Confirm exact product designs, current availability and final pricing with JMW BUSINESS EMPIRE on WhatsApp before payment.</p>
       </div>
     </section>
 
