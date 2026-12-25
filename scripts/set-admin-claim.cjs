@@ -8,7 +8,9 @@ if (!uid || !serviceAccountPath) {
 const serviceAccount = require(require("path").resolve(serviceAccountPath));
 admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
 (async () => {
-  await admin.auth().setCustomUserClaims(uid, { admin: true });
+  const user = await admin.auth().getUser(uid);
+  const existingClaims = user.customClaims || {};
+  await admin.auth().setCustomUserClaims(uid, { ...existingClaims, admin: true });
   console.log("Admin claim granted to UID:", uid);
   console.log("Sign out and sign in again to refresh the user's ID token.");
   await admin.app().delete();
