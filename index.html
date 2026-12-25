@@ -423,6 +423,14 @@
       .account-popover, .cart-popover { width:min(390px,calc(100vw - 24px)); }
     }
 
+
+    /* Account control occupies the former three-line menu position */
+    .account-menu-button { display:flex; align-items:center; gap:7px; border:1px solid rgba(255,227,154,.65); border-radius:6px; padding:9px 12px; background:transparent; color:#fff; font-weight:800; cursor:pointer; white-space:nowrap; }
+    .account-menu-button:hover { background:rgba(255,227,154,.12); color:#ffe39a; }
+    @media (max-width:650px) {
+      .account-menu-button { display:flex; padding:8px 10px; font-size:.76rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -471,7 +479,7 @@
             </div>
           </div>
         </div>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <button class="header-account account-menu-button" id="accountDropdownToggle" type="button" aria-expanded="false" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span></button>
       </div>
     </div>
     <div class="jumia-nav-row">
