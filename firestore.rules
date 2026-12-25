@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Admin-only collections for the first referral-management release.
+    // Partner self-service reads/withdrawal submissions can be enabled after
+    // partner accounts are linked to partnerUid and tested.
+    match /referralPartners/{partnerCode} {
+      allow read, write: if isAdmin();
+    }
+    match /referralEarnings/{earningId} {
+      allow read, write: if isAdmin();
+    }
+    match /withdrawalRequests/{requestId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Everything else remains denied until explicit, tested rules are added.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
