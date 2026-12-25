@@ -602,32 +602,9 @@
 
   <script>
 
-    // Header account/cart menus replace the old full-width sections at the bottom.
-    const accountToggle = document.getElementById("accountDropdownToggle");
-    const cartToggle = document.getElementById("cartDropdownToggle");
-    const accountDropdown = document.getElementById("accountDropdown");
-    const cartDropdown = document.getElementById("cartDropdown");
-    function closeHeaderMenus() {
-      accountDropdown.hidden = true;
-      cartDropdown.hidden = true;
-      accountToggle.setAttribute("aria-expanded", "false");
-      cartToggle.setAttribute("aria-expanded", "false");
-    }
-    accountToggle.addEventListener("click", () => {
-      const shouldOpen = accountDropdown.hidden;
-      closeHeaderMenus();
-      accountDropdown.hidden = !shouldOpen;
-      accountToggle.setAttribute("aria-expanded", String(shouldOpen));
-    });
-    cartToggle.addEventListener("click", () => {
-      const shouldOpen = cartDropdown.hidden;
-      closeHeaderMenus();
-      cartDropdown.hidden = !shouldOpen;
-      cartToggle.setAttribute("aria-expanded", String(shouldOpen));
-    });
-    document.addEventListener("click", (event) => {
-      if (!event.target.closest(".header-popover-wrap")) closeHeaderMenus();
-    });
+    // The current header uses direct Account and Cart links, so no dropdown
+    // controls are needed here. Keeping this script independent of removed
+    // elements allows product rendering to run on page load.
 
     const WHATSAPP_NUMBER = "254717904469";
     // Referral codes are remembered on this browser and included with WhatsApp enquiries.
