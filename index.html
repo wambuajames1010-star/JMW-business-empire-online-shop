@@ -445,6 +445,20 @@
       .about-nav-toggle { min-height:42px; }
     }
 
+
+    .about-menu-wrap { position:relative; align-self:stretch; display:flex; align-items:center; }
+    .about-nav-toggle { border:0; background:transparent; color:#24334a; font:inherit; font-weight:750; cursor:pointer; min-height:46px; padding:0; white-space:nowrap; }
+    .about-nav-toggle:hover { color:#a87516; }
+    .about-dropdown { display:block; position:absolute; top:100%; left:0; min-width:250px; background:#fff; color:#24334a; border:1px solid #e0e5ed; box-shadow:0 10px 24px rgba(3,17,39,.16); border-radius:0 0 6px 6px; padding:8px 0; z-index:50; }
+    .about-dropdown[hidden] { display:none !important; }
+    .about-dropdown-title { padding:10px 16px 4px; color:#94702f; font-size:.72rem; font-weight:850; letter-spacing:.08em; }
+    .about-dropdown p { margin:3px 16px 9px; color:#58677d; font-size:.8rem; white-space:normal; }
+    .about-dropdown a { display:block; padding:10px 16px; color:#24334a; font-weight:650; }
+    .about-dropdown a:hover { color:#a87516; background:#f7f4ec; }
+    .about-values { grid-column:1/-1; padding-top:12px; border-top:1px solid rgba(216,181,109,.35); color:#f1e7d2; }
+    .about-values h3 { color:var(--gold); margin:0 0 6px; }
+    @media(max-width:650px) { .about-nav-toggle { min-height:42px; } .about-dropdown { position:fixed; top:154px; left:14px; right:14px; min-width:0; max-height:70vh; overflow:auto; } }
+
   </style>
 </head>
 <body>
@@ -511,7 +525,17 @@
             <a href="#shop" data-category-link="All">All products</a>
           </div>
         </div>
-        <a href="#shop">Shop</a><div class="about-menu-wrap"><button class="about-nav-toggle" id="aboutDropdownToggle" type="button" aria-expanded="false">About JMW ⌄</button><div class="header-popover about-popover" id="aboutDropdown" hidden><div class="about-inner"><div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials, kitchenware or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div><div class="about-points"><div class="about-point"><strong>One destination</strong>Multiple everyday shopping categories.</div><div class="about-point"><strong>Direct contact</strong>Speak with us before confirming an order.</div><div class="about-point"><strong>Clear details</strong>Confirm prices and stock before payment.</div><div class="about-point"><strong>Kenya-wide focus</strong>Ask us about available delivery options.</div></div></div></div></div><a href="#contact">Contact</a>
+        <a href="#shop">Shop</a><div class="about-menu-wrap">
+          <button class="about-nav-toggle" id="aboutDropdownToggle" type="button" aria-expanded="false">About JMW ⌄</button>
+          <div class="about-dropdown" id="aboutDropdown" hidden>
+            <div class="about-dropdown-title">THE JMW DIFFERENCE</div>
+            <p>Everyday shopping, made more convenient.</p>
+            <a href="#about-story">Who We Are</a>
+            <a href="#about-values">Our Values</a>
+            <a href="#about-shopping">Why Shop With JMW</a>
+            <a href="#contact">Contact JMW</a>
+          </div>
+        </div><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -544,6 +568,19 @@
     
 
     
+
+    <section class="about-band" id="about">
+      <div class="about-inner" id="about-story">
+        <div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials, kitchenware or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div>
+        <div class="about-points" id="about-shopping">
+          <div class="about-point"><strong>One destination</strong>Multiple everyday shopping categories.</div>
+          <div class="about-point"><strong>Direct contact</strong>Speak with us before confirming an order.</div>
+          <div class="about-point"><strong>Clear details</strong>Confirm prices and stock before payment.</div>
+          <div class="about-point"><strong>Kenya-wide focus</strong>Ask us about available delivery options.</div>
+        </div>
+        <div class="about-values" id="about-values"><h3>Our Values</h3><p>Integrity · Innovation · Growth · Excellence</p><p>Innovate • Grow • Prosper</p></div>
+      </div>
+    </section>
 
     <section class="contact-section" id="contact">
       <div class="section">
@@ -799,10 +836,9 @@
 
     const aboutToggle = document.getElementById("aboutDropdownToggle");
     const aboutDropdown = document.getElementById("aboutDropdown");
-    aboutToggle.addEventListener("click", () => {
+    aboutToggle.addEventListener("click", event => {
+      event.stopPropagation();
       const opening = aboutDropdown.hidden;
-      document.querySelectorAll(".header-popover").forEach(panel => { panel.hidden = true; });
-      document.querySelectorAll(".header-popover-wrap button").forEach(button => button.setAttribute("aria-expanded", "false"));
       aboutDropdown.hidden = !opening;
       aboutToggle.setAttribute("aria-expanded", String(opening));
     });
@@ -812,6 +848,10 @@
         aboutToggle.setAttribute("aria-expanded", "false");
       }
     });
+    aboutDropdown.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", () => {
+      aboutDropdown.hidden = true;
+      aboutToggle.setAttribute("aria-expanded", "false");
+    }));
 
     // Firebase app: JMW Business Empire Website (first registered web-app configuration).
     const firebaseConfig = {
