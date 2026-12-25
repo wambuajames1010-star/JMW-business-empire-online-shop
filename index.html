@@ -431,6 +431,20 @@
       .account-menu-button { display:flex; padding:8px 10px; font-size:.76rem; }
     }
 
+
+    .about-menu-wrap { position:relative; align-self:stretch; display:flex; align-items:center; }
+    .about-nav-toggle { border:0; background:transparent; color:#24334a; font:inherit; font-weight:750; cursor:pointer; min-height:46px; padding:0; white-space:nowrap; }
+    .about-nav-toggle:hover { color:#a87516; }
+    .about-popover { width:min(820px,calc(100vw - 28px)); right:auto; left:0; padding:0; }
+    .about-popover .about-inner { max-width:none; padding:25px; display:grid; grid-template-columns:1.1fr .9fr; gap:24px; }
+    .about-popover .about-inner h2 { font-size:1.7rem; }
+    .about-popover .about-point { color:#34445c; background:#fbfaf7; }
+    @media(max-width:650px) {
+      .about-popover { position:fixed; top:112px; left:12px; right:12px; width:auto; max-height:75vh; overflow-y:auto; }
+      .about-popover .about-inner { grid-template-columns:1fr; gap:16px; padding:18px; }
+      .about-nav-toggle { min-height:42px; }
+    }
+
   </style>
 </head>
 <body>
@@ -497,7 +511,7 @@
             <a href="#shop" data-category-link="All">All products</a>
           </div>
         </div>
-        <a href="#shop">Shop</a><a href="#about">About JMW</a><a href="#contact">Contact</a>
+        <a href="#shop">Shop</a><div class="about-menu-wrap"><button class="about-nav-toggle" id="aboutDropdownToggle" type="button" aria-expanded="false">About JMW ⌄</button><div class="header-popover about-popover" id="aboutDropdown" hidden><div class="about-inner"><div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials, kitchenware or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div><div class="about-points"><div class="about-point"><strong>One destination</strong>Multiple everyday shopping categories.</div><div class="about-point"><strong>Direct contact</strong>Speak with us before confirming an order.</div><div class="about-point"><strong>Clear details</strong>Confirm prices and stock before payment.</div><div class="about-point"><strong>Kenya-wide focus</strong>Ask us about available delivery options.</div></div></div></div></div><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -527,17 +541,7 @@
 
     
 
-    <section class="about-band" id="about">
-      <div class="about-inner">
-        <div><div class="eyebrow">The JMW difference</div><h2>Everyday shopping, made more convenient.</h2><p>JMW BUSINESS EMPIRE brings a variety of everyday product categories together in one online destination. Whether you are looking for useful electronics, a fashion find, beauty essentials, kitchenware or something for your home, start your search here.</p><p>Browse at your convenience, then contact our team directly to confirm product details, availability, delivery options and payment arrangements.</p><a class="btn btn-gold" href="https://wa.me/254717904469" target="_blank" rel="noopener">CHAT WITH US ON WHATSAPP</a></div>
-        <div class="about-points">
-          <div class="about-point"><strong>One destination</strong>Multiple everyday shopping categories.</div>
-          <div class="about-point"><strong>Direct contact</strong>Speak with us before confirming an order.</div>
-          <div class="about-point"><strong>Clear details</strong>Confirm prices and stock before payment.</div>
-          <div class="about-point"><strong>Kenya-wide focus</strong>Ask us about available delivery options.</div>
-        </div>
-      </div>
-    </section>
+    
 
     
 
@@ -791,6 +795,23 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+
+    const aboutToggle = document.getElementById("aboutDropdownToggle");
+    const aboutDropdown = document.getElementById("aboutDropdown");
+    aboutToggle.addEventListener("click", () => {
+      const opening = aboutDropdown.hidden;
+      document.querySelectorAll(".header-popover").forEach(panel => { panel.hidden = true; });
+      document.querySelectorAll(".header-popover-wrap button").forEach(button => button.setAttribute("aria-expanded", "false"));
+      aboutDropdown.hidden = !opening;
+      aboutToggle.setAttribute("aria-expanded", String(opening));
+    });
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".about-menu-wrap")) {
+        aboutDropdown.hidden = true;
+        aboutToggle.setAttribute("aria-expanded", "false");
+      }
+    });
 
     // Firebase app: JMW Business Empire Website (first registered web-app configuration).
     const firebaseConfig = {
