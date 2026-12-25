@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06152d">
+<title>Shop by Category | JMW BUSINESS EMPIRE</title>
+<style>
+:root{--navy:#06152d;--blue:#124b87;--gold:#e5b94f;--ink:#172235;--muted:#687487}*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.topline{background:#041020;color:#ffe39a;text-align:center;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:1.2px}
+header{background:var(--navy);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.mark{font:bold 30px Georgia,serif;color:var(--gold);border:2px solid var(--gold);padding:5px 9px}.brand-name{display:block;font-weight:900;letter-spacing:1px}.tag{display:block;color:#d5deea;font-size:12px;margin-top:4px}header a.back{color:#ffe39a;text-decoration:none;font-weight:700}
+main{max-width:1120px;margin:38px auto;padding:0 18px}.heading{text-align:center;margin-bottom:26px}.eyebrow{color:#a77a20;font-size:12px;font-weight:900;letter-spacing:1.5px}.heading h1{margin:8px 0;color:var(--navy);font:500 34px Georgia,serif}.heading p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.category{display:flex;align-items:center;gap:16px;min-height:112px;padding:20px;background:#fff;border:1px solid #e1e6ee;border-radius:9px;text-decoration:none;color:var(--ink);box-shadow:0 5px 16px rgba(4,16,32,.04);transition:transform .15s,border-color .15s}.category:hover{transform:translateY(-2px);border-color:var(--gold)}.icon{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:9px;background:#f8f2e3;color:#8b681d;font-size:29px}.category strong{display:block;color:var(--navy);font-size:16px;margin-bottom:5px}.category small{color:var(--muted);font-size:12px}.arrow{margin-left:auto;color:#9b741e;font-size:20px}
+footer{text-align:center;color:#6b7788;padding:28px;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.category{padding:14px;gap:11px;min-height:94px}.icon{width:48px;height:48px;flex-basis:48px;font-size:23px}.category strong{font-size:14px}}
+@media(max-width:480px){header{padding:14px}.mark{font-size:24px}.brand-name{font-size:12px}.tag{font-size:10px}main{margin:27px auto}.heading h1{font-size:28px}.grid{grid-template-columns:1fr}.category{min-height:82px}}
+</style></head><body>
+<div class="topline">JMW BUSINESS EMPIRE · INNOVATE • GROW • PROSPER</div>
+<header><a class="brand" href="index.html"><span class="mark">JMW</span><span><span class="brand-name">JMW BUSINESS EMPIRE</span><span class="tag">Innovate • Grow • Prosper</span></span></a><a class="back" href="index.html">← Back to shop</a></header>
+<main><div class="heading"><div class="eyebrow">EXPLORE THE JMW COLLECTION</div><h1>Shop by Category</h1><p>Choose a category to see the products available in our store.</p></div>
+<div class="grid">
+<a class="category" href="index.html?category=Electronics#shop"><span class="icon">📺</span><span><strong>Electronics</strong><small>TVs, woofers and more</small></span><span class="arrow">›</span></a>
+<a class="category" href="index.html?category=Fashion#shop"><span class="icon">👗</span><span><strong>Fashion</strong><small>Style and everyday wear</small></span><span class="arrow">›</span></a>
+<a class="category" href="index.html?category=Beauty#shop"><span class="icon">✨</span><span><strong>Beauty</strong><small>Beauty and personal care</small></span><span class="arrow">›</span></a>
+<a class="category" href="index.html?category=Home#shop"><span class="icon">🏠</span><span><strong>Home & Living</strong><small>Useful items for your home</small></span><span class="arrow">›</span></a>
+<a class="category" href="index.html?category=Kitchen%20Ware#shop"><span class="icon">🍳</span><span><strong>Kitchen Ware</strong><small>Kitchen essentials</small></span><span class="arrow">›</span></a>
+<a class="category" href="index.html?category=Furniture#shop"><span class="icon">🛋️</span><span><strong>Furniture</strong><small>Furniture for home and office</small></span><span class="arrow">›</span></a>
+<a class="category" href="index.html?category=All#shop"><span class="icon">🛍️</span><span><strong>All Products</strong><small>Browse the full collection</small></span><span class="arrow">›</span></a>
+</div></main><footer>© <span id="year"></span> JMW BUSINESS EMPIRE. All rights reserved.</footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>
