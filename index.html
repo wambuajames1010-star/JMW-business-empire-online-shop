@@ -494,17 +494,7 @@
             <a href="#shop" data-category-link="All">All products</a>
           </div>
         </div>
-        <a href="#shop">Shop</a><div class="about-menu-wrap">
-          <button class="about-nav-toggle" id="aboutDropdownToggle" type="button" aria-expanded="false">About JMW ⌄</button>
-          <div class="about-dropdown" id="aboutDropdown" hidden>
-            <div class="about-dropdown-title">THE JMW DIFFERENCE</div>
-            <p>Everyday shopping, made more convenient.</p>
-            <a href="#about-story">Who We Are</a>
-            <a href="#about-values">Our Values</a>
-            <a href="#about-shopping">Why Shop With JMW</a>
-            <a href="#contact">Contact JMW</a>
-          </div>
-        </div><a href="#contact">Contact</a>
+        <a href="#shop">Shop</a><a class="about-nav-toggle" href="about.html">About JMW ↗</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -820,25 +810,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-
-    const aboutToggle = document.getElementById("aboutDropdownToggle");
-    const aboutDropdown = document.getElementById("aboutDropdown");
-    aboutToggle.addEventListener("click", event => {
-      event.stopPropagation();
-      const opening = aboutDropdown.hidden;
-      aboutDropdown.hidden = !opening;
-      aboutToggle.setAttribute("aria-expanded", String(opening));
-    });
-    document.addEventListener("click", event => {
-      if (!event.target.closest(".about-menu-wrap")) {
-        aboutDropdown.hidden = true;
-        aboutToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-    aboutDropdown.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", () => {
-      aboutDropdown.hidden = true;
-      aboutToggle.setAttribute("aria-expanded", "false");
-    }));
 
     // Firebase app: JMW Business Empire Website (first registered web-app configuration).
     const firebaseConfig = {
