@@ -481,7 +481,7 @@
     </div>
     <div class="jumia-nav-row">
       <nav class="jumia-nav-inner" id="navLinks" aria-label="Main navigation">
-        <a class="home-nav-link" href="#home">⌂ Home</a>
+        <a class="home-nav-link" href="#shop" id="homeAllProductsLink">⌂ Home</a>
         <div class="category-menu">
           <a href="categories.html" class="categories-nav-link">☷ Categories ↗</a>
           <div class="category-dropdown">
@@ -783,6 +783,14 @@
     });
     document.getElementById("searchInput").addEventListener("input", renderProducts);
     document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+    document.getElementById("homeAllProductsLink").addEventListener("click", event => {
+      event.preventDefault();
+      document.getElementById("categoryFilter").value = "All";
+      document.getElementById("searchInput").value = "";
+      renderProducts();
+      window.history.replaceState({}, "", window.location.pathname + "#shop");
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    });
     const requestedCategory = new URLSearchParams(window.location.search).get("category");
     if (requestedCategory && [...document.getElementById("categoryFilter").options].some(option => option.value === requestedCategory)) {
       document.getElementById("categoryFilter").value = requestedCategory;
