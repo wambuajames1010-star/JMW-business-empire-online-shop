@@ -394,6 +394,35 @@
       .shop-filter-label { display: none; }
     }
 
+
+    /* Header account and cart dropdowns: keep customer actions beside their icons */
+    .header-popover-wrap { position: relative; }
+    .header-account, .cart-link { cursor: pointer; border: 0; font: inherit; }
+    .header-popover {
+      position: absolute; top: calc(100% + 14px); right: 0; z-index: 60;
+      background: #fff; color: #172235; border: 1px solid #dfe4ec;
+      border-radius: 8px; box-shadow: 0 14px 34px rgba(2,9,20,.24);
+      padding: 16px; max-height: min(78vh, 720px); overflow-y: auto;
+    }
+    .account-popover { width: min(360px, calc(100vw - 28px)); }
+    .cart-popover { width: min(430px, calc(100vw - 28px)); }
+    .popover-heading { color: #06152d; font-size: 1rem; font-weight: 800; margin-bottom: 12px; }
+    .header-popover .account-panel, .header-popover .cart-panel {
+      padding: 0; border: 0; box-shadow: none; background: transparent;
+    }
+    .header-popover .account-panel label { display:block; color:#25344a; font-size:.82rem; margin:10px 0 5px; }
+    .header-popover .account-panel input { width:100%; box-sizing:border-box; padding:10px; border:1px solid #d5dbe5; border-radius:5px; }
+    .header-popover .account-actions, .header-popover .cart-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .header-popover .account-actions .btn, .header-popover .cart-actions .btn { flex:1; min-width:120px; }
+    .header-popover .cart-summary { margin-top:12px; }
+    .header-popover .cart-total { color:#9a6c12; }
+    .header-popover .cart-empty { color:#58677d; padding:12px 0; }
+    .header-popover[hidden] { display:none !important; }
+    @media (max-width:650px) {
+      .header-popover { position:fixed; top:112px; right:12px; }
+      .account-popover, .cart-popover { width:min(390px,calc(100vw - 24px)); }
+    }
+
   </style>
 </head>
 <body>
@@ -406,8 +435,42 @@
       </a>
       <label class="search-box header-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"></label>
       <div class="nav-actions jumia-actions">
-        <a class="header-account" href="#account"><span class="header-action-icon">♙</span><span>Account</span></a>
-        <a class="cart-link" href="#cart"><span class="header-action-icon">🛒</span> Cart <span class="cart-count" id="cartCount">0</span></a>
+        <div class="header-popover-wrap">
+          <button class="header-account" id="accountDropdownToggle" type="button" aria-expanded="false"><span class="header-action-icon">♙</span><span>Account</span>⌄</button>
+          <div class="header-popover account-popover" id="accountDropdown" hidden>
+            <div class="popover-heading">Welcome to JMW</div>
+            <div class="account-panel">
+              <div id="accountSignedOut">
+                <label for="accountName">Full name (needed when creating an account)</label>
+                <input id="accountName" type="text" autocomplete="name" placeholder="Your full name">
+                <label for="accountEmail">Email address</label>
+                <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                <label for="accountPassword">Password</label>
+                <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
+                <div class="account-actions">
+                  <button class="btn btn-dark" id="createAccountButton" type="button">CREATE ACCOUNT</button>
+                  <button class="btn btn-light" id="signInButton" type="button">SIGN IN</button>
+                </div>
+              </div>
+              <div id="accountSignedIn" hidden>
+                <p id="accountWelcome"></p>
+                <button class="btn btn-dark" id="signOutButton" type="button">SIGN OUT</button>
+              </div>
+              <p class="account-message" id="accountMessage" role="status" aria-live="polite">Connecting to secure account service…</p>
+            </div>
+          </div>
+        </div>
+        <div class="header-popover-wrap">
+          <button class="cart-link" id="cartDropdownToggle" type="button" aria-expanded="false">🛒 Cart <span class="cart-count" id="cartCount">0</span>⌄</button>
+          <div class="header-popover cart-popover" id="cartDropdown" hidden>
+            <div class="popover-heading">Your shopping cart</div>
+            <div class="cart-panel">
+              <div id="cartItems" class="cart-empty">Your cart is empty. Explore the shop to add your first item.</div>
+              <div class="cart-summary"><div><div class="section-kicker">Order estimate</div><div class="cart-total" id="cartTotal">KSh 0</div></div><div class="footer-small">Delivery charges, final prices and availability are confirmed separately.</div></div>
+              <div class="cart-actions"><button class="btn btn-dark" id="orderButton" type="button">ORDER ON WHATSAPP ↗</button><button class="btn btn-light" id="clearCartButton" type="button">CLEAR CART</button></div>
+            </div>
+          </div>
+        </div>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       </div>
     </div>
@@ -454,28 +517,7 @@
       </div>
     </section>
 
-    <section class="section" id="account">
-      <div class="section-head"><div><div class="section-kicker">Your JMW profile</div><h2 class="section-title">Customer account</h2><p class="section-subtitle">Create an account or sign in using your email address and password.</p></div></div>
-      <div class="account-panel">
-        <div id="accountSignedOut">
-          <label for="accountName">Full name (needed when creating an account)</label>
-          <input id="accountName" type="text" autocomplete="name" placeholder="Your full name">
-          <label for="accountEmail">Email address</label>
-          <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com">
-          <label for="accountPassword">Password</label>
-          <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
-          <div class="account-actions">
-            <button class="btn btn-dark" id="createAccountButton" type="button">CREATE ACCOUNT</button>
-            <button class="btn btn-light" id="signInButton" type="button">SIGN IN</button>
-          </div>
-        </div>
-        <div id="accountSignedIn" hidden>
-          <p id="accountWelcome"></p>
-          <button class="btn btn-dark" id="signOutButton" type="button">SIGN OUT</button>
-        </div>
-        <p class="account-message" id="accountMessage" role="status" aria-live="polite">Connecting to secure account service…</p>
-      </div>
-    </section>
+    
 
     <section class="about-band" id="about">
       <div class="about-inner">
@@ -489,16 +531,7 @@
       </div>
     </section>
 
-    <section class="cart-section" id="cart">
-      <div class="section">
-        <div class="section-head"><div><div class="section-kicker">Ready when you are</div><h2 class="section-title">Your shopping cart</h2><p class="section-subtitle">Review your selections before sending your order to our WhatsApp team.</p></div></div>
-        <div class="cart-panel">
-          <div id="cartItems" class="cart-empty">Your cart is empty. Explore the shop to add your first item.</div>
-          <div class="cart-summary"><div><div class="section-kicker">Order estimate</div><div class="cart-total" id="cartTotal">KSh 0</div></div><div class="footer-small">Delivery charges, final prices and availability are confirmed separately.</div></div>
-          <div class="cart-actions"><button class="btn btn-dark" id="orderButton" type="button">ORDER ON WHATSAPP ↗</button><button class="btn btn-light" id="clearCartButton" type="button">CLEAR CART</button></div>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="contact-section" id="contact">
       <div class="section">
@@ -528,6 +561,34 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+
+    // Header account/cart menus replace the old full-width sections at the bottom.
+    const accountToggle = document.getElementById("accountDropdownToggle");
+    const cartToggle = document.getElementById("cartDropdownToggle");
+    const accountDropdown = document.getElementById("accountDropdown");
+    const cartDropdown = document.getElementById("cartDropdown");
+    function closeHeaderMenus() {
+      accountDropdown.hidden = true;
+      cartDropdown.hidden = true;
+      accountToggle.setAttribute("aria-expanded", "false");
+      cartToggle.setAttribute("aria-expanded", "false");
+    }
+    accountToggle.addEventListener("click", () => {
+      const shouldOpen = accountDropdown.hidden;
+      closeHeaderMenus();
+      accountDropdown.hidden = !shouldOpen;
+      accountToggle.setAttribute("aria-expanded", String(shouldOpen));
+    });
+    cartToggle.addEventListener("click", () => {
+      const shouldOpen = cartDropdown.hidden;
+      closeHeaderMenus();
+      cartDropdown.hidden = !shouldOpen;
+      cartToggle.setAttribute("aria-expanded", String(shouldOpen));
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".header-popover-wrap")) closeHeaderMenus();
+    });
+
     const WHATSAPP_NUMBER = "254717904469";
     // Referral codes are remembered on this browser and included with WhatsApp enquiries.
     let jmwReferralCode = "";
