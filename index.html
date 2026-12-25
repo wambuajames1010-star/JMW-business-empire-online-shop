@@ -483,7 +483,7 @@
       <nav class="jumia-nav-inner" id="navLinks" aria-label="Main navigation">
         <a class="home-nav-link" href="#home">⌂ Home</a>
         <div class="category-menu">
-          <a href="#shop" class="categories-nav-link">☷ Categories</a>
+          <a href="categories.html" class="categories-nav-link">☷ Categories ↗</a>
           <div class="category-dropdown">
             <a href="#shop" data-category-link="Electronics">Electronics</a>
             <a href="#shop" data-category-link="Fashion">Fashion</a>
@@ -783,6 +783,12 @@
     });
     document.getElementById("searchInput").addEventListener("input", renderProducts);
     document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+    const requestedCategory = new URLSearchParams(window.location.search).get("category");
+    if (requestedCategory && [...document.getElementById("categoryFilter").options].some(option => option.value === requestedCategory)) {
+      document.getElementById("categoryFilter").value = requestedCategory;
+      renderProducts();
+    }
+
     document.querySelectorAll("[data-category-link]").forEach(link => link.addEventListener("click", () => {
       document.getElementById("categoryFilter").value = link.dataset.categoryLink;
       renderProducts();
