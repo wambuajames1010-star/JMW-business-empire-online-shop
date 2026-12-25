@@ -814,14 +814,12 @@
     }));
     document.getElementById("orderButton").addEventListener("click", orderWhatsApp);
     document.getElementById("clearCartButton").addEventListener("click", clearCart);
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      const nav = document.getElementById("navLinks");
-      const open = nav.classList.toggle("open");
-      document.getElementById("menuToggle").setAttribute("aria-expanded", String(open));
-    });
+    // The old three-line menu was replaced by the Account control.
+    // Keep navigation links working without requiring the removed menu button.
     document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => {
       document.getElementById("navLinks").classList.remove("open");
-      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+      const menuButton = document.getElementById("menuToggle");
+      if (menuButton) menuButton.setAttribute("aria-expanded", "false");
     }));
     document.getElementById("year").textContent = new Date().getFullYear();
 
