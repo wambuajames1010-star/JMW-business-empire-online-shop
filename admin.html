@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081a33">
+  <title>Admin Dashboard | JMW BUSINESS EMPIRE</title>
+  <style>
+    :root{--navy:#081a33;--navy2:#102747;--gold:#d8b56d;--cream:#fbf9f4;--ink:#172235;--muted:#687487;--line:#e8e3d8;--white:#fff;--red:#a33d35;--green:#23734d}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+    header{background:var(--navy);color:white;border-bottom:2px solid var(--gold);padding:18px 22px}.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font:700 1rem Georgia,serif;letter-spacing:.08em}.tag{font-size:.72rem;color:#d9dfea;margin-top:3px}
+    main{max-width:1100px;margin:30px auto;padding:0 18px 60px}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px #081a3310}
+    h1,h2{font-family:Georgia,serif;color:var(--navy);font-weight:600}h1{font-size:2rem;margin:0 0 6px}h2{font-size:1.35rem;margin:0 0 15px}.muted{color:var(--muted);font-size:.9rem}
+    label{display:block;font-size:.82rem;font-weight:750;color:var(--navy);margin:12px 0 5px}input,select{width:100%;padding:11px 12px;border:1px solid #d9d3c7;border-radius:6px;background:white;font:inherit;color:var(--ink)}input:focus,select:focus{outline:2px solid #d8b56d66;border-color:#a98239}
+    button,.button{border:0;border-radius:6px;padding:11px 15px;background:var(--navy);color:white;font-weight:800;cursor:pointer;font:inherit}button.gold{background:var(--gold);color:var(--navy)}button.light{background:#f1ede4;color:var(--navy)}button.danger{background:#f8e9e7;color:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{background:#f6f3ec;padding:15px;border-radius:8px}.stat strong{display:block;font:700 1.55rem Georgia,serif;color:var(--navy)}.stat span{font-size:.76rem;color:var(--muted)}
+    .hidden{display:none!important}.notice{padding:12px 14px;border-radius:6px;background:#f6f3ec;color:var(--muted);font-size:.88rem;margin-top:12px}.notice.error{background:#f8e9e7;color:var(--red)}.notice.success{background:#eaf5ee;color:var(--green)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#eee9df;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}
+    .tab{display:none}.tab.active{display:block}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}td small{display:block;color:var(--muted)}.code{font-weight:850;color:#8b682c;letter-spacing:.04em}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#eee9df;font-size:.72rem;font-weight:750}.pill.active{background:#eaf5ee;color:var(--green)}
+    .authbox{max-width:480px;margin:42px auto}.right{display:flex;justify-content:flex-end}.sharelink{word-break:break-all;font-size:.82rem;color:var(--muted)}.foot{font-size:.76rem;color:var(--muted);margin-top:15px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.panel{padding:16px}h1{font-size:1.7rem}}
+  </style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">JMW BUSINESS EMPIRE</div><div class="tag">PRIVATE ADMINISTRATION</div></div><div class="row"><a href="./index.html" style="color:#f0dfb7;font-size:.85rem">View shop</a><button id="signOut" class="light hidden" type="button">Sign out</button></div></div></header>
+<main>
+  <section id="loginPanel" class="panel authbox">
+    <h1>Admin sign in</h1><p class="muted">Sign in with the account that has been securely granted the admin role.</p>
+    <label for="email">Email address</label><input id="email" type="email" autocomplete="username">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:16px"><button id="login" class="gold" type="button">Sign in</button></div>
+    <div id="loginMessage" class="notice" role="status">Only approved administrators can enter this dashboard.</div>
+  </section>
+  <section id="deniedPanel" class="panel hidden">
+    <h1>Admin access not enabled</h1><p class="muted">You are signed in, but this account does not have the secure admin permission. Do not create an admin role from this page.</p>
+    <p class="muted">Follow the repository's ADMIN-SETUP.md instructions to grant the admin claim from a trusted computer, then sign out and sign in again.</p>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="panel"><h1>Admin Dashboard</h1><p class="muted">Manage referral partners, record verified paid sales and review withdrawal requests.</p>
+      <div class="grid" style="margin-top:18px">
+        <div class="stat"><strong id="partnerCount">0</strong><span>Referral partners</span></div>
+        <div class="stat"><strong id="commissionTotal">KSh 0</strong><span>Commissions recorded</span></div>
+        <div class="stat"><strong id="withdrawalCount">0</strong><span>Pending withdrawals</span></div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Admin sections">
+      <button class="active" data-tab="partners" type="button">Referral partners</button>
+      <button data-tab="sales" type="button">Record paid sale</button>
+      <button data-tab="withdrawals" type="button">Withdrawals</button>
+    </nav>
+    <section id="tab-partners" class="panel tab active">
+      <h2>Create a referral partner</h2><p class="muted">Create a unique code and share its link with the partner. Codes are saved in Firestore.</p>
+      <div class="grid">
+        <div><label for="partnerName">Partner full name</label><input id="partnerName" maxlength="80" placeholder="e.g. John Kamau"></div>
+        <div><label for="partnerPhone">Phone number</label><input id="partnerPhone" maxlength="20" placeholder="e.g. 07XXXXXXXX"></div>
+        <div><label for="partnerEmail">Email (optional)</label><input id="partnerEmail" type="email" maxlength="120" placeholder="name@example.com"></div>
+      </div>
+      <div class="row" style="margin-top:15px"><button id="createPartner" class="gold" type="button">Generate referral code</button></div>
+      <div id="newPartnerResult" class="notice hidden"></div>
+      <h2 style="margin-top:28px">Partner directory</h2><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Code</th><th>Phone</th><th>Status</th><th>Created</th></tr></thead><tbody id="partnersBody"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+    </section>
+    <section id="tab-sales" class="panel tab">
+      <h2>Record a verified paid sale</h2><p class="muted">Use this only after you have confirmed the customer's payment. The system calculates the 2% commission; it does not verify M-Pesa payments automatically yet.</p>
+      <label for="salePartner">Referral partner</label><select id="salePartner"><option value="">Choose a partner</option></select>
+      <div class="grid">
+        <div><label for="orderRef">Order/reference number</label><input id="orderRef" maxlength="80" placeholder="e.g. JMW-ORDER-001"></div>
+        <div><label for="saleAmount">Paid order amount (KSh)</label><input id="saleAmount" type="number" min="1" step="1" placeholder="10000"></div>
+        <div><label>Commission rate</label><input value="2%" disabled></div>
+      </div>
+      <div class="row" style="margin-top:15px"><button id="recordSale" class="gold" type="button">Record 2% commission</button></div>
+      <div id="saleMessage" class="notice">Commission is based on the paid order amount entered above.</div>
+      <h2 style="margin-top:28px">Commission ledger</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Partner</th><th>Order ref</th><th>Paid sale</th><th>2% commission</th></tr></thead><tbody id="earningsBody"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+    </section>
+    <section id="tab-withdrawals" class="panel tab">
+      <h2>Withdrawal requests</h2><p class="muted">Minimum request is KSh 100. Verify the partner and phone number before paying through M-Pesa.</p>
+      <div class="table-wrap"><table><thead><tr><th>Requested</th><th>Partner</th><th>Amount</th><th>Phone</th><th>Status / action</th></tr></thead><tbody id="withdrawalsBody"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+    </section>
+    <p id="appMessage" class="notice" role="status">Connecting…</p>
+  </section>
+  <p class="foot">Security: the dashboard requires a Firebase admin custom claim. Never put a service-account key or private credential in this website.</p>
+</main>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, runTransaction, updateDoc, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDeAyiQdiSkdq7xP8KJR0uP07I-OitEeeE",
+    authDomain: "jmw-business-empire.firebaseapp.com",
+    projectId: "jmw-business-empire",
+    storageBucket: "jmw-business-empire.firebasestorage.app",
+    messagingSenderId: "942840594734",
+    appId: "1:942840594734:web:eaeff8249d12235f03babf"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const $ = id => document.getElementById(id);
+  let partners = [], earnings = [], withdrawals = [];
+  const money = n => "KSh " + Number(n || 0).toLocaleString("en-KE");
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const show = (id, yes) => $(id).classList.toggle("hidden", !yes);
+  function message(id, text, type="") { $(id).textContent=text; $(id).className="notice"+(type ? " "+type : ""); }
+  function dateText(ts) { try { return ts?.toDate ? ts.toDate().toLocaleDateString("en-KE") : "—"; } catch { return "—"; } }
+  function setTab(name) {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab===name));
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.id==="tab-"+name));
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click",()=>setTab(b.dataset.tab)));
+
+  $("login").addEventListener("click", async () => {
+    message("loginMessage","Signing in…");
+    try { await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value); }
+    catch(e) { message("loginMessage",e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message,"error"); }
+  });
+  $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("login").click();});
+  $("signOut").addEventListener("click",()=>signOut(auth));
+
+  onAuthStateChanged(auth, async user => {
+    show("loginPanel",!user); show("deniedPanel",false); show("dashboard",false); show("signOut",!!user);
+    if(!user) return;
+    try {
+      const token = await getIdTokenResult(user,true);
+      if(token.claims.admin !== true) { show("deniedPanel",true); return; }
+      show("dashboard",true);
+      await refreshData();
+    } catch(e) { show("deniedPanel",true); }
+  });
+
+  async function refreshData() {
+    message("appMessage","Loading dashboard data…");
+    const [p,e,w] = await Promise.all([
+      getDocs(query(collection(db,"referralPartners"),orderBy("createdAt","desc"))),
+      getDocs(query(collection(db,"referralEarnings"),orderBy("createdAt","desc"))),
+      getDocs(query(collection(db,"withdrawalRequests"),orderBy("createdAt","desc")))
+    ]);
+    partners=p.docs.map(d=>({id:d.id,...d.data()}));
+    earnings=e.docs.map(d=>({id:d.id,...d.data()}));
+    withdrawals=w.docs.map(d=>({id:d.id,...d.data()}));
+    $("partnerCount").textContent=partners.length;
+    $("commissionTotal").textContent=money(earnings.reduce((s,x)=>s+Number(x.commissionAmount||0),0));
+    $("withdrawalCount").textContent=withdrawals.filter(x=>x.status==="pending").length;
+    $("partnersBody").innerHTML=partners.length?partners.map(p=>'<tr><td>'+safe(p.name)+'</td><td class="code">'+safe(p.code)+'</td><td>'+safe(p.phone)+'</td><td><span class="pill '+(p.status==="active"?"active":"")+'">'+safe(p.status)+'</span></td><td>'+dateText(p.createdAt)+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No referral partners yet.</td></tr>';
+    $("salePartner").innerHTML='<option value="">Choose a partner</option>'+partners.filter(p=>p.status==="active").map(p=>'<option value="'+safe(p.code)+'">'+safe(p.name)+' — '+safe(p.code)+'</option>').join("");
+    $("earningsBody").innerHTML=earnings.length?earnings.map(x=>'<tr><td>'+dateText(x.createdAt)+'</td><td>'+safe(x.partnerName)+'</td><td>'+safe(x.orderRef)+'</td><td>'+money(x.saleAmount)+'</td><td><strong>'+money(x.commissionAmount)+'</strong></td></tr>').join(""):'<tr><td colspan="5" class="muted">No commissions recorded yet.</td></tr>';
+    $("withdrawalsBody").innerHTML=withdrawals.length?withdrawals.map(x=>'<tr><td>'+dateText(x.createdAt)+'</td><td>'+safe(x.partnerName)+'</td><td>'+money(x.amount)+'</td><td>'+safe(x.phone)+'</td><td>'+safe(x.status)+(x.status==="pending"?' <button class="gold" data-paid="'+safe(x.id)+'" type="button">Mark paid</button> <button class="danger" data-reject="'+safe(x.id)+'" type="button">Reject</button>':'')+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No withdrawal requests yet.</td></tr>';
+    message("appMessage","Dashboard updated.","success");
+  }
+
+  $("createPartner").addEventListener("click",async()=>{
+    const name=$("partnerName").value.trim(),phone=$("partnerPhone").value.trim(),email=$("partnerEmail").value.trim();
+    if(!name||!phone){message("newPartnerResult","Enter the partner's name and phone number.","error");show("newPartnerResult",true);return;}
+    const slug=name.normalize("NFKD").replace(/[^a-zA-Z0-9]/g,"").toUpperCase().slice(0,9)||"PARTNER";
+    const code="JMW-"+slug+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+    const button=$("createPartner");button.disabled=true;
+    try{
+      const ref=doc(db,"referralPartners",code);
+      await runTransaction(db,async tx=>{
+        const existing=await tx.get(ref);if(existing.exists())throw new Error("Code collision. Please generate again.");
+        tx.set(ref,{code,name,phone,email:email||null,status:"active",commissionRate:2,partnerUid:null,createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
+      });
+      const link=location.origin+location.pathname.replace(/admin\.html$/,"index.html")+"?ref="+encodeURIComponent(code);
+      $("newPartnerResult").innerHTML='<strong>Referral code created: '+safe(code)+'</strong><p class="sharelink">'+safe(link)+'</p><button id="copyPartnerLink" class="light" type="button">Copy referral link</button>';
+      show("newPartnerResult",true);
+      $("copyPartnerLink").addEventListener("click",async()=>{await navigator.clipboard.writeText(link);message("newPartnerResult","Referral code: "+code+" — link copied.","success");});
+      $("partnerName").value="";$("partnerPhone").value="";$("partnerEmail").value="";
+      await refreshData();
+    }catch(e){message("newPartnerResult","Could not create code: "+e.message,"error");show("newPartnerResult",true);}
+    finally{button.disabled=false;}
+  });
+
+  $("recordSale").addEventListener("click",async()=>{
+    const code=$("salePartner").value,orderRef=$("orderRef").value.trim(),amount=Number($("saleAmount").value);
+    const partner=partners.find(p=>p.code===code);
+    if(!partner||!orderRef||!Number.isFinite(amount)||amount<=0){message("saleMessage","Choose a partner and enter a valid order reference and paid amount.","error");return;}
+    const commission=Math.round(amount*0.02*100)/100;
+    try{
+      await addDoc(collection(db,"referralEarnings"),{partnerCode:code,partnerName:partner.name,orderRef,saleAmount:amount,commissionAmount:commission,commissionRate:2,status:"available",createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
+      $("orderRef").value="";$("saleAmount").value="";
+      message("saleMessage","Recorded "+money(commission)+" commission for "+partner.name+".","success");
+      await refreshData();
+    }catch(e){message("saleMessage","Could not record commission: "+e.message,"error");}
+  });
+
+  $("withdrawalsBody").addEventListener("click",async event=>{
+    const paid=event.target.closest("[data-paid]"),reject=event.target.closest("[data-reject]"),target=paid||reject;
+    if(!target)return;
+    const status=paid?"paid":"rejected";
+    if(paid&&!confirm("Confirm you have sent this withdrawal to the partner?"))return;
+    if(reject&&!confirm("Reject this withdrawal request?"))return;
+    try{await updateDoc(doc(db,"withdrawalRequests",target.dataset[paid?"paid":"reject"]),{status,processedAt:serverTimestamp(),processedBy:auth.currentUser.uid});await refreshData();}
+    catch(e){message("appMessage","Could not update withdrawal: "+e.message,"error");}
+  });
+</script>
+</body>
+</html>
