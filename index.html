@@ -173,15 +173,15 @@
       .products-grid { gap: 24px; }
       .category-product-heading { font-size: 1.2rem; }
       .category-product-hint { font-size: .66rem; }
-      .category-product-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 2px 0 12px; }
-      .product-visual { height: 58px; min-height: 58px; }
-      .product-photo { padding: 3px; }
-      .product-info { padding: 4px; }
-      .product-info h3 { font-size: .58rem; line-height: 1.1; margin-bottom: 2px; }
-      .product-desc { font-size: .48rem; line-height: 1.15; min-height: 0; margin: 0 0 2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
-      .product-price { font-size: .55rem; }
-      .product-bottom { align-items: stretch; flex-direction: column; gap: 3px; }
-      .add-btn { width: 100%; padding: 5px 2px; font-size: .48rem; line-height: 1.1; }
+      .category-product-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 2px 0 12px; }
+      .product-visual { height: 130px; min-height: 130px; }
+      .product-photo { padding: 8px; }
+      .product-info { padding: 10px; }
+      .product-info h3 { font-size: .95rem; line-height: 1.15; margin-bottom: 4px; }
+      .product-desc { font-size: .72rem; line-height: 1.25; min-height: 0; margin: 0 0 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+      .product-price { font-size: .85rem; }
+      .product-bottom { align-items: center; flex-direction: row; gap: 8px; }
+      .add-btn { width: auto; padding: 7px 10px; font-size: .65rem; line-height: 1.1; }
       .cart-panel { padding: 15px; }
       .cart-row { grid-template-columns: 1fr auto; gap: 8px; }
       .qty-controls { grid-column: 1/-1; justify-content: flex-start; }
@@ -430,7 +430,7 @@
           '</article>'
         ).join("");
         return '<section class="category-product-section">' +
-          '<h3 class="category-product-heading"><span>' + categoryName + '</span><span class="category-product-hint">6 columns · up to 8 rows</span></h3>' +
+          '<h3 class="category-product-heading"><span>' + categoryName + '</span><span class="category-product-hint">1 column · 4 rows visible</span></h3>' +
           '<div class="category-product-row">' + cards + '</div>' +
         '</section>';
       }).join("");
