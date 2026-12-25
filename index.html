@@ -718,7 +718,7 @@
         const categoryProducts = filtered.filter(product => product.category === categoryName);
         const cards = categoryProducts.map(product =>
           '<article class="product-card">' +
-            '<div class="product-visual"><img class="product-photo" src="' + product.image + '" alt="' + product.name + '" loading="lazy" onerror="this.style.display=\\'none\\';this.parentElement.innerHTML=\\'📦\\'"></div>' +
+            '<div class="product-visual"><img class="product-photo" src="' + product.image + '" alt="' + product.name + '" loading="eager" onerror="this.hidden=true;this.parentElement.textContent=&quot;📦&quot;"></div>' +
             '<div class="product-info"><span class="product-category">' + product.category + '</span><h3>' + product.name + '</h3><p class="product-desc">' + product.description + '</p>' +
             '<div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-btn" type="button" data-add="' + product.id + '">ADD TO CART +</button></div></div>' +
           '</article>'
@@ -809,8 +809,10 @@
       event.preventDefault();
       document.getElementById("categoryFilter").value = "All";
       document.getElementById("searchInput").value = "";
+      const params = new URLSearchParams(window.location.search);
+      params.delete("category");
+      window.history.replaceState({}, "", window.location.pathname + (params.toString() ? "?" + params.toString() : "") + "#shop");
       renderProducts();
-      window.history.replaceState({}, "", window.location.pathname + "#shop");
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
     });
     const requestedCategory = new URLSearchParams(window.location.search).get("category");
