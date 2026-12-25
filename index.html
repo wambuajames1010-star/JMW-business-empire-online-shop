@@ -273,6 +273,40 @@
       .account-panel { padding: 16px; }
       .about-inner { padding: 42px 16px; }
     }
+
+    /* Promotional banner and shopping highlights */
+    .jmw-promo { background: linear-gradient(110deg,#081a33 0%,#102b4d 68%,#1c3d61 100%); color:#fff; padding:26px 22px; }
+    .jmw-promo-inner { max-width:1276px; min-height:210px; margin:0 auto; padding:30px 38px; display:flex; align-items:center; justify-content:space-between; gap:24px; overflow:hidden; border:1px solid rgba(216,181,109,.35); border-radius:8px; background:radial-gradient(circle at 85% 45%,rgba(216,181,109,.16),transparent 28%),linear-gradient(100deg,rgba(255,255,255,.035),rgba(255,255,255,0)); }
+    .jmw-promo-tag { color:#e3c27f; font-size:.68rem; font-weight:800; letter-spacing:.18em; }
+    .jmw-promo-copy h2 { margin:10px 0 8px; color:#fff; font:700 clamp(1.8rem,4vw,3rem)/1.1 Arial,sans-serif; }
+    .jmw-promo-copy h2 em { color:#e3c27f; font-style:normal; }
+    .jmw-promo-copy p { max-width:570px; margin:0 0 17px; color:#e1e7ef; font-size:.95rem; line-height:1.5; }
+    .jmw-promo-button { display:inline-flex; align-items:center; gap:12px; padding:11px 17px; border-radius:4px; background:#d8b56d; color:#081a33; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-decoration:none; }
+    .jmw-promo-stamp { width:160px; height:160px; flex:0 0 160px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid rgba(227,194,127,.8); border-radius:50%; color:#e3c27f; text-align:center; transform:rotate(8deg); }
+    .jmw-promo-stamp span { font:700 2.2rem Georgia,serif; letter-spacing:.12em; }
+    .jmw-promo-stamp strong { margin-top:5px; color:#fff; font-size:.78rem; line-height:1.25; letter-spacing:.12em; }
+    .jmw-promo-stamp small { margin-top:7px; font-size:.48rem; letter-spacing:.18em; }
+    .jmw-offer-strip { max-width:1320px; margin:0 auto; padding:18px 22px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .jmw-offer-item { display:flex; align-items:center; gap:12px; min-width:0; padding:13px 15px; border:1px solid #e5e5e5; border-radius:5px; background:#fff; }
+    .jmw-offer-item > span { color:#9a762f; font-size:1.45rem; }
+    .jmw-offer-item strong,.jmw-offer-item small { display:block; }
+    .jmw-offer-item strong { color:#081a33; font-size:.82rem; }
+    .jmw-offer-item small { margin-top:3px; color:#6c7480; font-size:.7rem; }
+    @media(max-width:650px) {
+      .jmw-promo { padding:14px 12px; }
+      .jmw-promo-inner { min-height:185px; padding:23px 18px; gap:8px; }
+      .jmw-promo-copy { min-width:0; }
+      .jmw-promo-tag { font-size:.54rem; letter-spacing:.12em; }
+      .jmw-promo-copy h2 { font-size:1.55rem; }
+      .jmw-promo-copy p { max-width:260px; font-size:.76rem; }
+      .jmw-promo-button { padding:9px 11px; font-size:.6rem; }
+      .jmw-promo-stamp { width:86px; height:86px; flex-basis:86px; }
+      .jmw-promo-stamp span { font-size:1.2rem; }
+      .jmw-promo-stamp strong { font-size:.48rem; }
+      .jmw-promo-stamp small { font-size:.3rem; }
+      .jmw-offer-strip { padding:10px 12px 16px; grid-template-columns:1fr; gap:7px; }
+      .jmw-offer-item { padding:10px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -303,6 +337,27 @@
           <a class="btn btn-gold" href="#shop">EXPLORE THE SHOP <span aria-hidden="true">→</span></a>
         </div>
       </div>
+    </section>
+
+    <section class="jmw-promo" aria-label="JMW shopping highlights">
+      <div class="jmw-promo-inner">
+        <div class="jmw-promo-copy">
+          <span class="jmw-promo-tag">THE JMW SHOPPING EDIT</span>
+          <h2>Great finds. <em>Great value.</em></h2>
+          <p>Explore electronics, fashion, beauty and home essentials in one place.</p>
+          <a class="jmw-promo-button" href="#shop">SHOP THE COLLECTION <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="jmw-promo-stamp" aria-hidden="true">
+          <span>JMW</span>
+          <strong>EVERYDAY<br>FINDS</strong>
+          <small>MADE FOR YOU</small>
+        </div>
+      </div>
+    </section>
+    <section class="jmw-offer-strip" aria-label="Shopping highlights">
+      <div class="jmw-offer-item"><span aria-hidden="true">✦</span><div><strong>Explore more</strong><small>A mix of everyday essentials</small></div></div>
+      <div class="jmw-offer-item"><span aria-hidden="true">🛍</span><div><strong>Easy ordering</strong><small>Add to cart and order with us</small></div></div>
+      <div class="jmw-offer-item"><span aria-hidden="true">💬</span><div><strong>Personal service</strong><small>Contact JMW with your questions</small></div></div>
     </section>
 
     <section class="shop-section" id="shop">
