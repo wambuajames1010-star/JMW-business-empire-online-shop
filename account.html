@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06152d">
+  <title>Customer Account | JMW BUSINESS EMPIRE</title>
+  <style>
+    :root{--navy:#06152d;--blue:#124b87;--gold:#e5b94f;--pale:#fff8e7;--ink:#172235;--muted:#687487}
+    *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    .topline{background:#041020;color:#ffe39a;text-align:center;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:1.2px}
+    header{background:var(--navy);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.mark{font:bold 30px Georgia,serif;color:var(--gold);border:2px solid var(--gold);padding:5px 9px}
+    .brand-name{display:block;font-weight:900;letter-spacing:1px}.tag{display:block;color:#d5deea;font-size:12px;margin-top:4px}
+    header a.back{color:#ffe39a;text-decoration:none;font-weight:700}
+    main{max-width:980px;margin:42px auto;padding:0 18px}.intro{text-align:center;margin-bottom:24px}.intro h1{color:var(--navy);font:500 34px Georgia,serif;margin:0 0 8px}.intro p{color:var(--muted);margin:0}
+    .account-card{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e1e6ee;border-radius:12px;box-shadow:0 12px 35px rgba(4,16,32,.08);padding:28px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.tabs button{padding:12px;border:1px solid #dce2ea;background:#f6f8fb;color:var(--navy);border-radius:6px;font-weight:800;cursor:pointer}.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#34445c}input{width:100%;padding:13px;border:1px solid #cfd7e2;border-radius:6px;font-size:15px}input:focus{outline:2px solid #8ab9ed;border-color:#397fbd}
+    .primary{width:100%;margin-top:18px;background:var(--gold);color:var(--navy);border:0;border-radius:6px;padding:14px;font-weight:900;cursor:pointer}.primary:hover{background:#f0cd70}
+    .message{min-height:22px;color:var(--muted);font-size:13px;margin:14px 0 0;text-align:center}.welcome{background:var(--pale);padding:20px;border-radius:8px;text-align:center}.welcome p{line-height:1.5}
+    footer{text-align:center;color:#6b7788;padding:25px;font-size:12px}
+    @media(max-width:560px){header{padding:14px}.mark{font-size:24px}.brand-name{font-size:13px}main{margin:28px auto}.account-card{padding:20px}.intro h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="topline">JMW BUSINESS EMPIRE · INNOVATE • GROW • PROSPER</div>
+  <header>
+    <a class="brand" href="index.html"><span class="mark">JMW</span><span><span class="brand-name">JMW BUSINESS EMPIRE</span><span class="tag">Innovate • Grow • Prosper</span></span></a>
+    <a class="back" href="index.html">← Back to shop</a>
+  </header>
+  <main>
+    <div class="intro"><h1>Your JMW Account</h1><p>Sign in or create an account to continue shopping with us.</p></div>
+    <section class="account-card">
+      <div id="accountSignedOut">
+        <div class="tabs"><button id="showSignIn" class="active" type="button">SIGN IN</button><button id="showCreate" type="button">CREATE ACCOUNT</button></div>
+        <div id="nameField" hidden><label for="accountName">Full name</label><input id="accountName" type="text" autocomplete="name" placeholder="Your full name"></div>
+        <label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="accountPassword">Password</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
+        <button class="primary" id="accountSubmit" type="button">SIGN IN</button>
+      </div>
+      <div id="accountSignedIn" hidden class="welcome"><h2>Welcome back!</h2><p id="accountWelcome"></p><button class="primary" id="signOutButton" type="button">SIGN OUT</button></div>
+      <p class="message" id="accountMessage" role="status" aria-live="polite">Connecting to secure account service…</p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> JMW BUSINESS EMPIRE. All rights reserved.</footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    const firebaseConfig={apiKey:"AIzaSyDeAyiQdiSkdq7xP8KJR0uP07I-OitEeeE",authDomain:"jmw-business-empire.firebaseapp.com",projectId:"jmw-business-empire",storageBucket:"jmw-business-empire.firebasestorage.app",messagingSenderId:"942840594734",appId:"1:942840594734:web:eaeff8249d12235f03babf"};
+    const auth=getAuth(initializeApp(firebaseConfig));
+    const nameInput=document.getElementById("accountName"),emailInput=document.getElementById("accountEmail"),passwordInput=document.getElementById("accountPassword"),message=document.getElementById("accountMessage");
+    const signedOut=document.getElementById("accountSignedOut"),signedIn=document.getElementById("accountSignedIn"),welcome=document.getElementById("accountWelcome");
+    let mode="signin";
+    function showMessage(text,error=false){message.textContent=text;message.style.color=error?"#a33d35":"#687487"}
+    function setMode(next){mode=next;document.getElementById("nameField").hidden=mode!=="create";document.getElementById("accountSubmit").textContent=mode==="create"?"CREATE ACCOUNT":"SIGN IN";document.getElementById("showSignIn").classList.toggle("active",mode==="signin");document.getElementById("showCreate").classList.toggle("active",mode==="create");passwordInput.autocomplete=mode==="create"?"new-password":"current-password";showMessage(mode==="create"?"Enter your details to create an account.":"Enter your email and password to sign in.");}
+    document.getElementById("showSignIn").addEventListener("click",()=>setMode("signin"));document.getElementById("showCreate").addEventListener("click",()=>setMode("create"));
+    document.getElementById("accountSubmit").addEventListener("click",async()=>{const email=emailInput.value.trim(),password=passwordInput.value,fullName=nameInput.value.trim();if(!email||!password||(mode==="create"&&!fullName))return showMessage("Please complete all required fields.",true);if(password.length<6)return showMessage("Password must contain at least 6 characters.",true);showMessage(mode==="create"?"Creating your account…":"Signing in…");try{if(mode==="create"){const credential=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(credential.user,{displayName:fullName});showMessage("Your account has been created successfully.");}else{await signInWithEmailAndPassword(auth,email,password);passwordInput.value="";showMessage("You are signed in.");}}catch(error){const messages={"auth/email-already-in-use":"This email already has an account. Please sign in.","auth/invalid-email":"Please enter a valid email address.","auth/weak-password":"Choose a stronger password with at least 6 characters.","auth/invalid-credential":"Email or password is incorrect. Please try again.","auth/network-request-failed":"Network problem. Check your internet connection and try again.","auth/too-many-requests":"Too many attempts. Please wait and try again."};showMessage(messages[error.code]||"We could not complete that request. Please check your details and try again.",true);}});
+    document.getElementById("signOutButton").addEventListener("click",async()=>{try{await signOut(auth);showMessage("You have signed out.");}catch(error){showMessage("Sign out failed. Please try again.",true);}});
+    onAuthStateChanged(auth,user=>{signedOut.hidden=!!user;signedIn.hidden=!user;if(user){welcome.textContent="Signed in as "+(user.displayName||user.email)+" ("+user.email+").";passwordInput.value="";}});
+    document.getElementById("year").textContent=new Date().getFullYear();setMode("signin");
+  </script>
+</body>
+</html>
