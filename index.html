@@ -459,6 +459,10 @@
     .about-values h3 { color:var(--gold); margin:0 0 6px; }
     @media(max-width:650px) { .about-nav-toggle { min-height:42px; } .about-dropdown { position:fixed; top:154px; left:14px; right:14px; min-width:0; max-height:70vh; overflow:auto; } }
 
+
+    .nav-actions .cart-link { display:inline-flex; align-items:center; gap:7px; text-decoration:none; }
+    .nav-actions .header-account { display:inline-flex; align-items:center; gap:7px; text-decoration:none; }
+
   </style>
 </head>
 <body>
@@ -471,18 +475,8 @@
       </a>
       <label class="search-box header-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"></label>
       <div class="nav-actions jumia-actions">
-        <a class="header-account" href="account.html" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span>↗</a>     <div class="header-popover-wrap">
-          <button class="cart-link" id="cartDropdownToggle" type="button" aria-expanded="false">🛒 Cart <span class="cart-count" id="cartCount">0</span>⌄</button>
-          <div class="header-popover cart-popover" id="cartDropdown" hidden>
-            <div class="popover-heading">Your shopping cart</div>
-            <div class="cart-panel">
-              <div id="cartItems" class="cart-empty">Your cart is empty. Explore the shop to add your first item.</div>
-              <div class="cart-summary"><div><div class="section-kicker">Order estimate</div><div class="cart-total" id="cartTotal">KSh 0</div></div><div class="footer-small">Delivery charges, final prices and availability are confirmed separately.</div></div>
-              <div class="cart-actions"><button class="btn btn-dark" id="orderButton" type="button">ORDER ON WHATSAPP ↗</button><button class="btn btn-light" id="clearCartButton" type="button">CLEAR CART</button></div>
-            </div>
-          </div>
-        </div>
-        <button class="header-account account-menu-button" id="accountDropdownToggle" type="button" aria-expanded="false" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span></button>
+        <a class="header-account" href="account.html" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span>↗</a>      <a class="cart-link" href="cart.html" aria-label="Open shopping cart">🛒 Cart <span class="cart-count" id="cartCount">0</span> ↗</a>
+
       </div>
     </div>
     <div class="jumia-nav-row">
@@ -661,6 +655,12 @@
       { id: 32, name: "Office Table", category: "Furniture", price: 10000, icon: "🪑", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85", description: "Office desk/table. Image is illustrative; confirm dimensions, finish, stock and delivery on WhatsApp." }
     ];
 
+
+    try {
+      const savedCart = JSON.parse(localStorage.getItem("jmw-cart") || "[]");
+      const headerCartCount = document.getElementById("cartCount");
+      if (headerCartCount) headerCartCount.textContent = savedCart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+    } catch (e) {}
     let cart = [];
     try { cart = JSON.parse(localStorage.getItem("jmw-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
 
