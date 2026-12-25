@@ -741,8 +741,10 @@
     function renderCart() {
       const count = cart.reduce((sum, item) => sum + item.quantity, 0);
       const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      cartCount.textContent = count;
-      cartTotal.textContent = money(total);
+      if (cartCount) cartCount.textContent = count;
+      if (cartTotal) cartTotal.textContent = money(total);
+      // Cart summary elements exist on the dedicated cart page, not the homepage.
+      if (!cartItems) return;
       if (!cart.length) {
         cartItems.className = "cart-empty";
         cartItems.textContent = "Your cart is empty. Explore the shop to add your first item.";
@@ -774,7 +776,7 @@
       const button = event.target.closest("[data-add]");
       if (button) addToCart(Number(button.dataset.add));
     });
-    cartItems.addEventListener("click", event => {
+    if (cartItems) cartItems.addEventListener("click", event => {
       const change = event.target.closest("[data-change]");
       const remove = event.target.closest("[data-remove]");
       if (change) changeQuantity(Number(change.dataset.change), Number(change.dataset.amount));
@@ -802,8 +804,10 @@
       document.getElementById("categoryFilter").value = link.dataset.categoryLink;
       renderProducts();
     }));
-    document.getElementById("orderButton").addEventListener("click", orderWhatsApp);
-    document.getElementById("clearCartButton").addEventListener("click", clearCart);
+    const orderButton = document.getElementById("orderButton");
+    const clearCartButton = document.getElementById("clearCartButton");
+    if (orderButton) orderButton.addEventListener("click", orderWhatsApp);
+    if (clearCartButton) clearCartButton.addEventListener("click", clearCart);
     // The old three-line menu was replaced by the Account control.
     // Keep navigation links working without requiring the removed menu button.
     document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => {
