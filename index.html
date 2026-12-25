@@ -274,6 +274,89 @@
       .about-inner { padding: 42px 16px; }
     }
 
+
+    /* Official JMW Enterprises logo palette: midnight navy, metallic gold, royal blue and silver */
+    :root {
+      --navy: #06152d;
+      --navy-2: #09264b;
+      --navy-3: #124b87;
+      --gold: #e5b94f;
+      --gold-light: #ffe39a;
+      --cream: #f7f8fb;
+      --ink: #172235;
+      --muted: #687487;
+      --line: #dfe4ec;
+      --white: #fff;
+      --shadow: 0 12px 32px rgba(3, 17, 39, .12);
+    }
+    body { background: #f5f7fb; color: #172235; }
+    .topline {
+      background: linear-gradient(90deg, #06152d, #0b2b55, #06152d);
+      color: #ffe39a;
+      border-bottom: 1px solid #e5b94f;
+    }
+    .site-header {
+      background: rgba(4, 15, 33, .98);
+      border-bottom: 2px solid #e5b94f;
+    }
+    .brand-mark {
+      background: linear-gradient(145deg, #ffe39a 0%, #e5b94f 48%, #a87516 100%);
+      color: #06152d;
+      border: 1px solid #fff0bd;
+      box-shadow: 0 0 16px rgba(35, 132, 255, .28);
+    }
+    .brand-name { color: #fff; }
+    .brand-tag { color: #ffe39a; }
+    .nav-links a:hover, .nav-links a:focus { color: #5ca6ff; }
+    .cart-link {
+      background: linear-gradient(135deg, #ffe39a, #dba936);
+      color: #06152d;
+      border-color: #ffe39a;
+    }
+    .cart-count { background: #fff; color: #06152d; }
+    .hero {
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(0, 111, 255, .34), transparent 32%),
+        radial-gradient(ellipse at 90% 85%, rgba(0, 91, 214, .25), transparent 35%),
+        linear-gradient(112deg, #020914 0%, #06152d 52%, #0b2b55 100%);
+      border-bottom: 3px solid #e5b94f;
+    }
+    .hero:after { color: rgba(229, 185, 79, .055); }
+    .eyebrow, .section-kicker, .trust-icon { color: #b88725; }
+    .btn-gold, .add-btn {
+      background: linear-gradient(135deg, #ffe39a 0%, #e5b94f 55%, #c58b20 100%);
+      color: #06152d;
+      border: 1px solid #d4a63c;
+    }
+    .btn-gold:hover, .add-btn:hover {
+      background: linear-gradient(135deg, #72b7ff, #2478d3);
+      color: #fff;
+      border-color: #72b7ff;
+    }
+    h2.section-title, .category-product-heading { color: #06152d; }
+    .shop-section, .contact-section { background: #f5f7fb; }
+    .product-card { border-color: #dfe4ec; }
+    .product-visual { background: linear-gradient(145deg, #fff, #f0f4fa); }
+    .product-category { background: #06152d; color: #ffe39a; }
+    .product-price { color: #9a6c12; }
+    .search-box input:focus, .filter-select:focus {
+      border-color: #287fd6;
+      box-shadow: 0 0 0 3px rgba(40, 127, 214, .16);
+    }
+    .about-band, footer {
+      background: linear-gradient(115deg, #020914, #06152d 65%, #0b2b55);
+      border-top: 3px solid #e5b94f;
+    }
+    .about-point { border-color: rgba(229, 185, 79, .42); }
+    .about-point strong, .footer-brand { color: #ffe39a; }
+    .btn-dark { background: #06152d; color: #fff; }
+    .btn-light { background: #fff; color: #06152d; border: 1px solid #e5b94f; }
+    .account-panel { border-top: 3px solid #e5b94f; }
+    .toast { border-left-color: #5ca6ff; }
+    @media (max-width: 650px) {
+      .brand-mark { box-shadow: 0 0 12px rgba(35, 132, 255, .25); }
+    }
+
   </style>
 </head>
 <body>
@@ -282,7 +365,7 @@
     <div class="nav-wrap">
       <a class="brand" href="#home" aria-label="JMW Business Empire home">
         <span class="brand-mark">JMW</span>
-        <span><span class="brand-name">JMW BUSINESS EMPIRE</span><span class="brand-tag">Shop smart. Live better.</span></span>
+        <span><span class="brand-name">JMW BUSINESS EMPIRE</span><span class="brand-tag">Innovate • Grow • Prosper</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#account">My Account</a>
