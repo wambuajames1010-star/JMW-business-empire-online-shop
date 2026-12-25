@@ -471,32 +471,7 @@
       </a>
       <label class="search-box header-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"></label>
       <div class="nav-actions jumia-actions">
-        <div class="header-popover-wrap">
-          <button class="header-account" id="accountDropdownToggle" type="button" aria-expanded="false"><span class="header-action-icon">♙</span><span>Account</span>⌄</button>
-          <div class="header-popover account-popover" id="accountDropdown" hidden>
-            <div class="popover-heading">Welcome to JMW</div>
-            <div class="account-panel">
-              <div id="accountSignedOut">
-                <label for="accountName">Full name (needed when creating an account)</label>
-                <input id="accountName" type="text" autocomplete="name" placeholder="Your full name">
-                <label for="accountEmail">Email address</label>
-                <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com">
-                <label for="accountPassword">Password</label>
-                <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters">
-                <div class="account-actions">
-                  <button class="btn btn-dark" id="createAccountButton" type="button">CREATE ACCOUNT</button>
-                  <button class="btn btn-light" id="signInButton" type="button">SIGN IN</button>
-                </div>
-              </div>
-              <div id="accountSignedIn" hidden>
-                <p id="accountWelcome"></p>
-                <button class="btn btn-dark" id="signOutButton" type="button">SIGN OUT</button>
-              </div>
-              <p class="account-message" id="accountMessage" role="status" aria-live="polite">Connecting to secure account service…</p>
-            </div>
-          </div>
-        </div>
-        <div class="header-popover-wrap">
+        <a class="header-account" href="account.html" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span>↗</a>     <div class="header-popover-wrap">
           <button class="cart-link" id="cartDropdownToggle" type="button" aria-expanded="false">🛒 Cart <span class="cart-count" id="cartCount">0</span>⌄</button>
           <div class="header-popover cart-popover" id="cartDropdown" hidden>
             <div class="popover-heading">Your shopping cart</div>
