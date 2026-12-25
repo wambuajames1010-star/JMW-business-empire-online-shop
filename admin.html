@@ -175,7 +175,12 @@
     if(!partner||!orderRef||!Number.isFinite(amount)||amount<=0){message("saleMessage","Choose a partner and enter a valid order reference and paid amount.","error");return;}
     const commission=Math.round(amount*0.02*100)/100;
     try{
-      await addDoc(collection(db,"referralEarnings"),{partnerCode:code,partnerName:partner.name,orderRef,saleAmount:amount,commissionAmount:commission,commissionRate:2,status:"available",createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
+      const earningRef=doc(db,"referralEarnings",encodeURIComponent(orderRef));
+      await runTransaction(db,async tx=>{
+        const existing=await tx.get(earningRef);
+        if(existing.exists())throw new Error("This order reference has already been recorded. Use a unique order reference for each paid sale.");
+        tx.set(earningRef,{partnerCode:code,partnerName:partner.name,orderRef,saleAmount:amount,commissionAmount:commission,commissionRate:2,status:"available",createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
+      });
       $("orderRef").value="";$("saleAmount").value="";
       message("saleMessage","Recorded "+money(commission)+" commission for "+partner.name+".","success");
       await refreshData();
