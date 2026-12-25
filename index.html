@@ -78,7 +78,12 @@
     .search-box input:focus { border-color: #b58b43; box-shadow: 0 0 0 3px rgba(216,181,109,.18); }
     .search-symbol { position: absolute; left: 14px; top: 10px; color: #8a93a0; font-size: 1.1rem; }
     .filter-select { border: 1px solid #ddd6c9; border-radius: 6px; background: white; color: var(--ink); padding: 13px 35px 13px 13px; }
-    .products-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    .products-grid { display: flex; flex-direction: column; gap: 30px; }
+    .category-product-section { min-width: 0; }
+    .category-product-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; color: var(--navy); font: 600 1.45rem Georgia,serif; }
+    .category-product-hint { color: var(--muted); font: .72rem Arial,sans-serif; letter-spacing: .04em; white-space: nowrap; }
+    .category-product-row { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 14px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    .category-product-row .product-card { flex: 0 0 270px; width: 270px; scroll-snap-align: start; }
     .product-card { background: white; border: 1px solid #ebe6dc; border-radius: 9px; overflow: hidden; transition: .2s; }
     .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .product-visual { height: 220px; min-height: 220px; background: linear-gradient(135deg,#f8f5ee,#eee8db); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -165,7 +170,11 @@
       .category-grid { gap: 10px; }
       .category-card { min-height: 150px; padding: 16px; }
       .category-card h3 { font-size: 1.08rem; }
-      .products-grid { gap: 12px; }
+      .products-grid { gap: 24px; }
+      .category-product-heading { font-size: 1.2rem; }
+      .category-product-hint { font-size: .66rem; }
+      .category-product-row { gap: 12px; margin-right: -16px; padding-right: 16px; }
+      .category-product-row .product-card { flex-basis: 78vw; width: 78vw; max-width: 290px; }
       .product-visual { height: 165px; min-height: 165px; }
       .product-photo { padding: 8px; }
       .product-info { padding: 13px; }
@@ -409,13 +418,22 @@
         productsGrid.innerHTML = '<div class="empty-results">No products match that search. Try another name or category.</div>';
         return;
       }
-      productsGrid.innerHTML = filtered.map(product =>
-        '<article class="product-card">' +
-          '<div class="product-visual"><img class="product-photo" src="' + product.image + '" alt="' + product.name + '" loading="lazy" onerror="this.style.display=\'none\'"></div>' +
-          '<div class="product-info"><span class="product-category">' + product.category + '</span><h3>' + product.name + '</h3><p class="product-desc">' + product.description + '</p>' +
-          '<div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-btn" type="button" data-add="' + product.id + '">ADD TO CART +</button></div></div>' +
-        '</article>'
-      ).join("");
+
+      const categories = [...new Set(filtered.map(product => product.category))];
+      productsGrid.innerHTML = categories.map(categoryName => {
+        const categoryProducts = filtered.filter(product => product.category === categoryName);
+        const cards = categoryProducts.map(product =>
+          '<article class="product-card">' +
+            '<div class="product-visual"><img class="product-photo" src="' + product.image + '" alt="' + product.name + '" loading="lazy" onerror="this.style.display=\'none\'"></div>' +
+            '<div class="product-info"><span class="product-category">' + product.category + '</span><h3>' + product.name + '</h3><p class="product-desc">' + product.description + '</p>' +
+            '<div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-btn" type="button" data-add="' + product.id + '">ADD TO CART +</button></div></div>' +
+          '</article>'
+        ).join("");
+        return '<section class="category-product-section">' +
+          '<h3 class="category-product-heading"><span>' + categoryName + '</span><span class="category-product-hint">Swipe to see more →</span></h3>' +
+          '<div class="category-product-row">' + cards + '</div>' +
+        '</section>';
+      }).join("");
     }
 
     function saveCart() {
