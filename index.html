@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081a33">
+  <meta name="theme-color" content="#123b2a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="JMW Empire">
@@ -532,10 +532,48 @@
     .install-app-button { border:0; border-radius:7px; padding:10px 14px; background:#d8b56d; color:#081a33; font-weight:800; white-space:nowrap; }
     .install-app-close { border:0; background:transparent; color:#fff; font-size:1.25rem; padding:4px 7px; }
     @media (max-width:420px) { .install-app-banner { left:10px; right:10px; bottom:10px; padding:10px; gap:8px; } .install-app-button { padding:9px 10px; } }
+
+    /* Festive Christmas look */
+    body { background-color: #fffaf1; }
+    .topline { background: linear-gradient(90deg,#8d1825,#bd2633,#8d1825); color: #fff5dc; font-weight: 800; letter-spacing: .09em; }
+    .site-header { background: rgba(13, Fifty, 37, .98); background: rgba(13,58,39,.98); border-bottom: 2px solid #d8b56d; }
+    .brand-mark { border-color: #e6c36f; color: #f5d98e; }
+    .brand-tag { color: #e8d9b9; }
+    .nav-links a:hover { color: #f2cf78; }
+    .cart-link { border-color: #e5c16e; color: #ffedc4; }
+    .cart-count { background: #bd2633; color: white; }
+    .christmas-banner { position: relative; overflow: hidden; text-align: center; padding: 34px 18px 30px; color: #fff8e9; background: radial-gradient(circle at 50% 0%,rgba(255,255,255,.15),transparent 42%),linear-gradient(120deg,#0b3929,#14583b 55%,#0a3426); border-bottom: 4px solid #d8b56d; }
+    .christmas-banner:before,.christmas-banner:after { content: "❄"; position: absolute; color: rgba(255,255,255,.24); font-size: 5rem; }
+    .christmas-banner:before { left: 5%; top: 12px; }
+    .christmas-banner:after { right: 6%; bottom: 4px; }
+    .christmas-lights { color: #f3d17a; font-size: 1.1rem; letter-spacing: .2em; }
+    .christmas-kicker { margin: 6px 0 0; color: #f4d88f; font-size: .7rem; font-weight: 850; letter-spacing: .22em; }
+    .christmas-banner h1 { margin: 5px 0; color: #fff4d8; font: 600 clamp(2rem,5vw,3.3rem)/1.12 Georgia,serif; text-shadow: 0 3px 18px rgba(0,0,0,.24); }
+    .christmas-banner p:not(.christmas-kicker) { margin: 7px 0 15px; color: #f1eadb; font-size: .95rem; }
+    .christmas-banner a { display: inline-block; padding: 10px 19px; border-radius: 999px; background: #c52c3a; color: white; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    .christmas-banner a:hover { background: #a91f2d; }
+    .christmas-decor { margin-top: 13px; color: #f5d98e; font-size: 1.2rem; }
+    .shop-section { background: #fffaf1; }
+    .category-product-heading { color: #155237; }
+    .category-product-row .product-card { border: 1px solid #e6d7b5; border-bottom: 3px solid #b52a36; border-radius: 9px; }
+    .product-info { background: #fffdf8; }
+    .product-price { color: #a51f30; }
+    .add-btn,.btn-dark { background: #145238; }
+    .add-btn:hover,.btn-dark:hover { background: #0c3d29; }
+    .filter-select,.search-box input { border-color: #d8c9a7; }
+    .about-band, footer { background: #0b3929; }
+    .about-point { border-color: rgba(231,195,111,.5); }
+    .toast { background: #145238; border-left-color: #d8b56d; }
+    @media (max-width: 600px) {
+      .christmas-banner { padding: 27px 15px 24px; }
+      .christmas-lights { font-size: .9rem; }
+      .christmas-decor { font-size: 1rem; }
+    }
+
   </style>
 </head>
 <body>
-  <div class="topline">A PREMIUM MIX OF EVERYDAY ESSENTIALS · SHOP ACROSS KENYA</div>
+  <div class="topline">🎄 MERRY CHRISTMAS FROM JMW BUSINESS EMPIRE · FESTIVE SHOPPING ACROSS KENYA 🎁</div>
   <header class="site-header jumia-header">
     <div class="nav-wrap jumia-main-row">
       <a class="brand" href="#home" aria-label="JMW Business Empire home">
@@ -567,6 +605,15 @@
       </nav>
     </div>
   </header>
+
+  <div class="christmas-banner" role="region" aria-label="Christmas greeting">
+    <div class="christmas-lights" aria-hidden="true">✦　✧　✦　✧　✦　✧　✦</div>
+    <p class="christmas-kicker">SEASON OF JOY · SEASON OF GIVING</p>
+    <h1>✨ Merry Christmas! 🎄</h1>
+    <p>Make the season magical with thoughtful finds for everyone you love.</p>
+    <a href="#shop">Explore festive finds <span aria-hidden="true">→</span></a>
+    <div class="christmas-decor" aria-hidden="true">🎁　⭐　🎄　⭐　🎁</div>
+  </div>
 
   <main>
     <section class="shop-section" id="shop">
