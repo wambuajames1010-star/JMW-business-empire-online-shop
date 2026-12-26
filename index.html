@@ -171,6 +171,15 @@
       .nav-links.open { display: flex; }
       .nav-links a { padding: 10px 3px; border-top: 1px solid rgba(255,255,255,.1); }
       .nav-actions { margin-left: auto; }
+      .nav-actions { gap: 4px; flex: 0 0 auto; min-width: 0; }
+      .nav-actions .header-account,
+      .nav-actions .app-refresh-button,
+      .nav-actions .cart-link { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 6px 7px; border-radius: 8px; font-size: .68rem; line-height: 1.1; white-space: nowrap; }
+      .nav-actions .header-account { text-decoration: none; }
+      .nav-actions .header-account .header-action-icon { font-size: .85rem; }
+      .nav-actions .cart-count { min-width: 16px; height: 16px; padding: 0 3px; margin-left: 1px; font-size: .62rem; }
+      .nav-actions .app-refresh-button { font-size: .66rem; }
+
       .cart-link { padding: 8px 10px; font-size: .76rem; }
       .hero-inner { padding: 65px 20px 70px; }
       .hero-copy { font-size: .96rem; }
