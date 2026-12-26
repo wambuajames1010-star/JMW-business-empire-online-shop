@@ -806,7 +806,8 @@
       const menuButton = document.getElementById("menuToggle");
       if (menuButton) menuButton.setAttribute("aria-expanded", "false");
     }));
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const yearElement = document.getElementById("year");
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
 
     renderProducts();
     renderCart();
