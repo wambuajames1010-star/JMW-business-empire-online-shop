@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#081a33"/>
+  <path d="M92 126h328v18L256 388 92 144z" fill="none" stroke="#d8b56d" stroke-width="12" stroke-linejoin="round"/>
+  <text x="256" y="286" text-anchor="middle" fill="#f0dfb7" font-family="Georgia,serif" font-size="116" font-weight="bold">JMW</text>
+  <path d="M154 326h204" stroke="#d8b56d" stroke-width="8" stroke-linecap="round"/>
+</svg>
