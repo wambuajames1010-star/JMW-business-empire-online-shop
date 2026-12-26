@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#081a33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JMW Empire">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
   <meta name="description" content="Shop electronics, fashion, beauty and home essentials at JMW BUSINESS EMPIRE. Convenient online shopping across Kenya with WhatsApp ordering.">
   <title>JMW BUSINESS EMPIRE | Shop Smart. Live Better.</title>
   <style>
@@ -518,6 +524,14 @@
       color: #526b50;
     }
 
+  
+    .install-app-banner { position:fixed; z-index:60; left:16px; right:16px; bottom:16px; max-width:520px; margin:auto; padding:13px 15px; border:1px solid rgba(216,181,109,.65); border-radius:12px; background:#081a33; color:#fff; box-shadow:0 12px 35px rgba(0,0,0,.25); display:none; align-items:center; gap:12px; }
+    .install-app-banner.visible { display:flex; }
+    .install-app-copy { flex:1; font-size:.84rem; line-height:1.35; }
+    .install-app-copy strong { display:block; color:#f0dfb7; font-size:.92rem; }
+    .install-app-button { border:0; border-radius:7px; padding:10px 14px; background:#d8b56d; color:#081a33; font-weight:800; white-space:nowrap; }
+    .install-app-close { border:0; background:transparent; color:#fff; font-size:1.25rem; padding:4px 7px; }
+    @media (max-width:420px) { .install-app-banner { left:10px; right:10px; bottom:10px; padding:10px; gap:8px; } .install-app-button { padding:9px 10px; } }
   </style>
 </head>
 <body>
@@ -888,6 +902,46 @@
       }
     });
     showMessage("You can now create an account or sign in.");
+  </script>
+
+  <div class="install-app-banner" id="installAppBanner" role="region" aria-label="Install JMW BUSINESS EMPIRE app">
+    <div class="install-app-copy"><strong>Shop faster with our app</strong>Add JMW BUSINESS EMPIRE to your phone.</div>
+    <button class="install-app-button" id="installAppButton" type="button">Install</button>
+    <button class="install-app-close" id="closeInstallBanner" type="button" aria-label="Close install prompt">×</button>
+  </div>
+  <script>
+    (() => {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(error => {
+            console.warn("App offline support could not be enabled:", error);
+          });
+        });
+      }
+      let installPrompt = null;
+      const banner = document.getElementById("installAppBanner");
+      const installButton = document.getElementById("installAppButton");
+      const closeButton = document.getElementById("closeInstallBanner");
+      const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (standalone) return;
+      window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        installPrompt = event;
+        banner.classList.add("visible");
+      });
+      installButton.addEventListener("click", async () => {
+        if (!installPrompt) {
+          alert("To install: open your browser menu and choose 'Install app' or 'Add to Home screen'.");
+          return;
+        }
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        banner.classList.remove("visible");
+      });
+      closeButton.addEventListener("click", () => banner.classList.remove("visible"));
+      window.addEventListener("appinstalled", () => banner.classList.remove("visible"));
+    })();
   </script>
 </body>
 </html>
