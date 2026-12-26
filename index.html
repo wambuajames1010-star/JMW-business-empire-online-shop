@@ -172,7 +172,14 @@
       .nav-links a { padding: 10px 3px; border-top: 1px solid rgba(255,255,255,.1); }
       .nav-actions { margin-left: auto; }
       .nav-wrap { display: flex; align-items: center; }
-      .nav-actions { gap: 4px; flex: 0 0 auto; min-width: 0; margin-left: auto; justify-content: flex-end; }
+      .nav-actions { gap: 2px; flex: 0 0 auto; width: auto; min-width: 0; margin-left: auto; justify-content: flex-end; flex-wrap: nowrap; }
+      .nav-actions .header-account,
+      .nav-actions .app-refresh-button,
+      .nav-actions .cart-link { padding: 4px 5px; gap: 2px; font-size: .61rem; letter-spacing: -.02em; border-radius: 6px; }
+      .nav-actions .header-account { flex: 0 0 auto; }
+      .nav-actions .app-refresh-button { flex: 0 0 auto; }
+      .nav-actions .cart-link { flex: 0 0 auto; }
+
 
       .nav-actions .header-account,
       .nav-actions .app-refresh-button,
