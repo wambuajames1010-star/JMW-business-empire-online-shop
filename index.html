@@ -45,6 +45,8 @@
     .nav-links { display: flex; align-items: center; gap: 27px; font-size: .88rem; color: #e8edf4; }
     .nav-links a:hover { color: var(--gold); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .app-refresh-button { border: 1px solid rgba(216,181,109,.75); border-radius: 999px; padding: 9px 13px; color: var(--navy); background: var(--gold); font-size: .84rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .app-refresh-button:disabled { opacity: .7; cursor: wait; }
     .cart-link { border: 1px solid rgba(216,181,109,.65); border-radius: 999px; padding: 9px 15px; color: var(--gold-light); font-size: .84rem; font-weight: 700; white-space: nowrap; }
     .cart-count { display: inline-grid; place-items: center; background: var(--gold); color: var(--navy); border-radius: 50%; min-width: 20px; height: 20px; padding: 0 5px; margin-left: 5px; font-size: .72rem; }
     .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.25); color: white; background: transparent; border-radius: 8px; padding: 8px 11px; }
@@ -548,7 +550,8 @@
       </a>
       <label class="search-box header-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products, brands and categories..." aria-label="Search products"></label>
       <div class="nav-actions jumia-actions">
-        <a class="header-account" href="account.html" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span>↗</a>      <a class="cart-link" href="cart.html" aria-label="Open shopping cart">🛒 Cart <span class="cart-count" id="cartCount">0</span> ↗</a>
+        <a class="header-account" href="account.html" aria-label="Open customer account"><span class="header-action-icon">♙</span><span>Account</span>↗</a>
+        <button class="app-refresh-button" id="appRefreshButton" type="button" aria-label="Refresh app and load the latest website version" title="Refresh and get latest updates">↻ Refresh</button>      <a class="cart-link" href="cart.html" aria-label="Open shopping cart">🛒 Cart <span class="cart-count" id="cartCount">0</span> ↗</a>
 
       </div>
     </div>
@@ -922,6 +925,22 @@
           navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(error => {
             console.warn("App offline support could not be enabled:", error);
           });
+        });
+      }
+      const refreshAppButton = document.getElementById("appRefreshButton");
+      if (refreshAppButton) {
+        refreshAppButton.addEventListener("click", async () => {
+          refreshAppButton.disabled = true;
+          refreshAppButton.textContent = "Refreshing…";
+          try {
+            if ("serviceWorker" in navigator) {
+              const registration = await navigator.serviceWorker.getRegistration();
+              if (registration) await registration.update();
+            }
+          } catch (error) {
+            console.warn("App update check failed; reloading current version:", error);
+          }
+          window.location.reload();
         });
       }
       let installPrompt = null;
